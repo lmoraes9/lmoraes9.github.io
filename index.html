@@ -696,11 +696,16 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
     size(); draw();
     addEventListener("resize", function () { size(); draw(); });
     if (!reduce) {
-      var visible = true;
+      /* 24fps is plenty for a background texture, and pausing it off-screen or in a
+         hidden tab keeps the page from burning a core for decoration */
+      var visible = true, last = 0, frame = 1000 / 24;
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
       }
-      (function loop() { if (visible) draw(); requestAnimationFrame(loop); })();
+      (function loop(now) {
+        if (visible && !document.hidden && now - last >= frame) { last = now; draw(); }
+        requestAnimationFrame(loop);
+      })(0);
     }
   }
 })();
