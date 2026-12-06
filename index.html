@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonardo Moraes — Data that people actually use</title>
-<meta name="description" content="Senior Data Analyst. Twelve years turning operational mess into decisions — Ford, Rede D'Or, Riverstone Logistics — and building the products that put those decisions to work.">
+<meta name="description" content="Leonardo Moraes — data analyst and AI-assisted developer. Twelve years turning operational data into decisions at Ford, Rede D'Or and Riverstone Logistics, and building the dashboards, apps and AI tooling that use it.">
 <meta name="author" content="Leonardo Moraes">
-<meta property="og:title" content="Leonardo Moraes — Senior Data Analyst">
-<meta property="og:description" content="Data modeling, governance and visualization — plus the apps built on top of them.">
+<meta property="og:title" content="Leonardo Moraes — Data Analyst &amp; AI-assisted Developer">
+<meta property="og:description" content="SQL, Python, Databricks and Power BI — plus the web and mobile products built on top of them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lmoraes9.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0d'/%3E%3Crect x='4' y='18' width='4' height='10' fill='%23e4322b'/%3E%3Crect x='11' y='12' width='4' height='16' fill='%23f2f0ec'/%3E%3Crect x='18' y='15' width='4' height='13' fill='%23f2f0ec'/%3E%3Crect x='25' y='6' width='4' height='22' fill='%23e4322b'/%3E%3C/svg%3E">
@@ -135,38 +135,63 @@ section.band { border-bottom: 1px solid var(--line); }
 }
 .sechead .lede { color: var(--dim); font-size: 15.5px; max-width: 48ch; flex: 1 1 320px; min-width: 0; }
 
-/* ── work ────────────────────────────────────────────────────────────── */
+/* ── work ────────────────────────────────────────────── */
+/* one hairline grid: cards sit on the line colour, so every edge is a rule */
+.works {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
 .project {
-  position: relative; display: grid; grid-template-columns: 54px 1.1fr 1.4fr auto;
-  gap: 10px 26px; align-items: start; padding: 24px 0; border-top: 1px solid var(--line);
-  isolation: isolate; text-decoration: none;
+  background: var(--bg); text-decoration: none; display: flex; flex-direction: column;
+  position: relative; transition: background .3s ease;
 }
-.project::before {
-  content: ""; position: absolute; inset: 0 calc(var(--gutter) * -1); background: var(--accent);
-  z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform .34s cubic-bezier(.65,0,.35,1);
+.project:hover, .project:focus-visible { background: var(--panel); }
+.project.feat { grid-column: 1 / -1; display: grid; grid-template-columns: 1.08fr .92fr; }
+.shot {
+  position: relative; overflow: hidden; background: #0f0f11; aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--line);
 }
-.project:hover::before, .project:focus-visible::before { transform: scaleY(1); transform-origin: top; }
-.project .idx { font: 700 12px/1.6 var(--mono); color: var(--dim); }
-.project h3 { font: 600 clamp(19px, 2.3vw, 26px)/1.15 var(--display); letter-spacing: -.02em; margin: 0 0 6px; }
+.project.feat .shot { border-bottom: 0; border-right: 1px solid var(--line); aspect-ratio: auto; min-height: 340px; }
+.shot img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(.9) brightness(.94);
+  transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .5s ease;
+}
+.project:hover .shot img, .project:focus-visible .shot img { transform: scale(1.045); filter: saturate(1.04) brightness(1); }
+/* a thin red rule that draws itself across the image on hover */
+.shot::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.65,0,.35,1);
+}
+.project:hover .shot::after, .project:focus-visible .shot::after { transform: scaleX(1); }
+.shot.none {
+  display: grid; place-items: center; text-align: center; padding: 26px;
+  background-image: repeating-linear-gradient(135deg, #141417 0 10px, #0f0f11 10px 20px);
+}
+.shot.none span { font: 400 11.5px/1.7 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.pbody { padding: 22px clamp(18px, 2vw, 26px) 26px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.project.feat .pbody { justify-content: center; padding-block: clamp(24px, 3vw, 40px); }
+.pbody .top { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
+.project .idx { font: 700 12px/1.6 var(--mono); color: var(--accent); }
+.project h3 { font: 600 clamp(19px, 2.2vw, 28px)/1.15 var(--display); letter-spacing: -.02em; margin: 0; }
 .project .role { font: 400 12.5px/1.5 var(--mono); color: var(--dim); }
-.project .desc { font-size: 15.5px; color: var(--ink); margin: 0; max-width: 54ch; }
-.project .desc b { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent); }
-.project .meta { text-align: right; font: 400 12px/1.6 var(--mono); color: var(--dim); white-space: nowrap; }
+.project .desc { font-size: 15px; color: var(--dim); margin: 4px 0 0; max-width: 56ch; }
+.project.feat .desc { font-size: 16px; }
+.project .desc b { color: var(--ink); font-weight: 600; }
+.project .meta { font: 400 11.5px/1.6 var(--mono); color: var(--dim); white-space: nowrap; }
 .project .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .project .tags span {
   font: 400 11px/1 var(--mono); border: 1px solid var(--line); padding: 6px 8px; color: var(--dim);
   transition: border-color .3s, color .3s;
 }
-.project:hover .idx, .project:hover .role, .project:hover .meta { color: rgba(255,255,255,.82); }
-.project:hover .desc b { border-bottom-color: rgba(255,255,255,.9); }
-.project:hover .tags span { border-color: rgba(255,255,255,.45); color: rgba(255,255,255,.9); }
-.project:hover h3, .project:hover .desc { color: #fff; }
-.project .arrow { opacity: 0; transition: opacity .3s, transform .3s; transform: translateX(-6px); }
-.project:hover .arrow { opacity: 1; transform: translateX(0); }
+.project:hover .tags span { border-color: #3a3a3f; color: var(--ink); }
+.project .arrow { color: var(--accent); opacity: 0; transition: opacity .3s, transform .3s; transform: translateX(-6px); display: inline-block; }
+.project:hover .arrow, .project:focus-visible .arrow { opacity: 1; transform: translateX(0); }
 @media (max-width: 900px) {
-  .project { grid-template-columns: 40px 1fr; }
-  .project .meta { grid-column: 2; text-align: left; }
-  .project .desc { grid-column: 2; }
+  .works { grid-template-columns: 1fr; }
+  .project.feat { grid-template-columns: 1fr; }
+  .project.feat .shot { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 9; min-height: 0; }
 }
 
 /* ── case study ──────────────────────────────────────────────────────── */
@@ -211,22 +236,31 @@ section.band { border-bottom: 1px solid var(--line); }
   .job .when { text-align: left; }
 }
 
-/* ── skills ──────────────────────────────────────────────────────────── */
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding-bottom: clamp(40px,5vw,64px); }
-.skills .col { border-left: 1px solid var(--line); padding: 4px 24px 0; }
-.skills .col:first-child { border-left: 0; padding-left: 0; }
-.skills h4 { font: 700 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+/* ── skills ──────────────────────────────────────────── */
+.skills {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.skills .col { background: var(--bg); padding: 22px clamp(16px, 1.8vw, 24px) 24px; transition: background .3s; }
+.skills .col:hover { background: var(--panel); }
+.skills h4 {
+  font: 700 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+  margin: 0 0 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+}
+.skills h4 em { font-style: normal; color: var(--dim); font-weight: 400; }
+.skills .col > p { font-size: 13.5px; color: var(--dim); margin: 0 0 16px; }
 .skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .skills li {
-  font: 400 13px/1 var(--mono); border: 1px solid var(--line); padding: 8px 10px; color: var(--ink);
-  transition: border-color .25s, color .25s;
+  font: 400 13px/1 var(--mono); border: 1px solid var(--line); padding: 8px 10px; color: var(--dim);
+  transition: border-color .25s, color .25s, background .25s;
 }
-.skills li:hover { border-color: var(--accent); }
-.skills .col > p { font-size: 14px; color: var(--dim); margin: 16px 0 0; }
-@media (max-width: 820px) {
-  .skills { grid-template-columns: 1fr; gap: 30px; }
-  .skills .col { border-left: 0; padding: 0; }
-}
+.skills li.core { color: var(--ink); border-color: #3a3a3f; background: #16161a; }
+.skills li:hover { border-color: var(--accent); color: var(--ink); }
+.skills-key { font: 400 12px/1.6 var(--mono); color: var(--dim); padding-bottom: clamp(40px,5vw,64px); display: flex; gap: 18px; flex-wrap: wrap; }
+.skills-key b { color: var(--ink); font-weight: 400; border: 1px solid #3a3a3f; background: #16161a; padding: 3px 7px; }
+@media (max-width: 980px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { .skills { grid-template-columns: 1fr; } }
 
 /* ── education ───────────────────────────────────────────────────────── */
 .edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 44px; padding-bottom: clamp(40px,5vw,64px); }
@@ -269,8 +303,8 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
     <a class="brand" href="#top">Leonardo Moraes<i>.</i></a>
     <nav class="nav">
       <a href="#work">Work</a>
-      <a href="#career">Career</a>
       <a href="#skills">Skills</a>
+      <a href="#career">Career</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -283,22 +317,26 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
   <header class="hero">
     <canvas id="grid-bg" aria-hidden="true"></canvas>
     <div class="shell">
-      <div class="kicker">Senior Data Analyst · Data Governance · AI</div>
+      <div class="kicker">Data analyst · AI-assisted developer</div>
       <h1>Data that<br>people<br><span>actually use</span></h1>
       <div class="hero-foot">
         <div>
-          <p>Twelve years turning operational mess into decisions — at <b>Ford</b>, <b>Rede D'Or</b>
-            and now <b>Riverstone Logistics</b> — and building the products that put those decisions to work.</p>
+          <p>I'm <b>Leonardo Moraes</b>. For twelve years I have turned messy operational data into
+            decisions people act on — at <b>Ford</b>, <b>Rede D'Or</b>, <b>Stefanini</b> and now
+            <b>Riverstone Logistics</b> in Charlotte. Then I build the thing that uses it: the
+            dashboard, the web or mobile app, the AI layer on top of a model I designed myself.</p>
           <div class="cta">
             <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
-            <a class="btn" href="https://github.com/lmoraes9" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="#skills">Skills &amp; tools</a>
             <a class="btn" href="https://www.linkedin.com/in/moraesleo/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/lmoraes9" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
         <div class="where">
+          <b>Now</b> BI Analyst, Riverstone Logistics<br>
           <b>Based in</b> Charlotte, NC &amp; Santo André, BR<br>
-          <b>Stack</b> Databricks · SQL · Python · Power BI<br>
-          <b>Also</b> React Native · Next.js · TypeScript<br>
+          <b>Analyses with</b> SQL · Python · Databricks · Power BI<br>
+          <b>Builds with</b> TypeScript · Next.js · React Native · Claude Code<br>
           <b>Studying</b> Postgraduate in AI &amp; Machine Learning
         </div>
       </div>
@@ -309,20 +347,20 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
   <div class="stats-wrap">
     <div class="stats">
       <div class="stat">
-        <div class="v"><span data-count="4" data-to="9">4</span> <em>→ <span data-count="9" data-from="4">9</span></em></div>
-        <div class="k">Genie answers corrected by metadata governance</div>
-      </div>
-      <div class="stat">
         <div class="v"><span data-count="12">12</span></div>
         <div class="k">Years turning data into decisions</div>
       </div>
       <div class="stat">
-        <div class="v"><span data-count="1370">1370</span></div>
-        <div class="k">Commits on RPGym, built nights and weekends</div>
+        <div class="v"><span data-count="5">5</span></div>
+        <div class="k">Industries: automotive, healthcare, events, retail, logistics</div>
       </div>
       <div class="stat">
-        <div class="v"><span data-count="18">18</span></div>
-        <div class="k">Repositories shipped, data and product</div>
+        <div class="v"><span data-count="5">5</span></div>
+        <div class="k">Products shipped end to end, data model to interface</div>
+      </div>
+      <div class="stat">
+        <div class="v"><span data-count="1370">1370</span></div>
+        <div class="k">Commits on RPGym, my largest solo build</div>
       </div>
     </div>
   </div>
@@ -333,87 +371,92 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
       <div class="sechead">
         <span class="num">01</span>
         <h2>Selected work</h2>
-        <span class="lede">Six projects, three of them public. Each one shipped end to end:
-          the data model, the interface and the decision it supports.</span>
+        <span class="lede">Five projects, three of them public. Each one shipped end to end: the
+          data model, the interface, and the decision it supports.</span>
       </div>
 
-      <a class="project rv" href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">
-        <span class="idx">01</span>
-        <div>
-          <h3>Olist × Databricks Genie <span class="arrow" aria-hidden="true">↗</span></h3>
-          <div class="role">Metadata governance · Unity Catalog</div>
-          <div class="tags"><span>Databricks</span><span>Unity Catalog</span><span>Python</span><span>SQL</span></div>
-        </div>
-        <p class="desc">A controlled experiment on whether documentation changes an AI's accuracy.
-          Same ten business questions, two Genie Spaces: raw schema answered <b>4 of 10</b>, the
-          governed layer answered <b>9</b>. Ground truth was written in SQL before the test.</p>
-        <div class="meta">2026<br>Public repo</div>
-      </a>
+      <div class="works">
 
-      <div class="project rv">
-        <span class="idx">02</span>
-        <div>
-          <h3>RPGym</h3>
-          <div class="role">Mobile app · React Native &amp; Expo</div>
-          <div class="tags"><span>TypeScript</span><span>Expo</span><span>SQL</span><span>Supabase</span></div>
+        <a class="project feat" href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">
+          <div class="shot rv">
+            <img src="img/genie.webp" alt="Databricks Genie answering a business question over the governed gold layer" loading="lazy" width="1600" height="900">
+          </div>
+          <div class="pbody rv">
+            <div class="top"><span class="idx">01</span><span class="meta">2026 · Public repo</span></div>
+            <h3>Olist × Databricks Genie <span class="arrow" aria-hidden="true">↗</span></h3>
+            <div class="role">Data governance · Unity Catalog · text-to-SQL</div>
+            <p class="desc">Does documentation make an AI more accurate? I built two Databricks Genie
+              spaces over the same Brazilian e-commerce data — one on the raw schema, one on a
+              governed layer with a data dictionary, a business glossary and declared keys — and
+              asked both the same ten business questions. <b>The governed layer more than doubled the
+              correct answers</b>, with the right SQL answer written before the test so the score
+              could not move.</p>
+            <div class="tags"><span>Databricks</span><span>Unity Catalog</span><span>Python</span><span>SQL</span><span>Metadata-as-code</span></div>
+          </div>
+        </a>
+
+        <div class="project">
+          <div class="shot rv">
+            <img src="img/rpgym.webp" alt="RPGym on three phone screens: training home, card battle and character sheet" loading="lazy" width="1600" height="900">
+          </div>
+          <div class="pbody rv">
+            <div class="top"><span class="idx">02</span><span class="meta">2026 · Private repo</span></div>
+            <h3>RPGym</h3>
+            <div class="role">Mobile app · React Native &amp; Expo</div>
+            <p class="desc">A gym tracker that plays like a role-playing game: workouts become quests
+              and progression is a character sheet. I designed the data model, the in-game economy and
+              the pixel-art pipeline, and built it for iOS and Android. <b>1,370 commits</b>, nights
+              and weekends.</p>
+            <div class="tags"><span>TypeScript</span><span>React Native</span><span>Expo</span><span>Supabase</span><span>Postgres</span></div>
+          </div>
         </div>
-        <p class="desc">A gym tracker that behaves like a role-playing game: workouts become quests,
-          progression is a character sheet. <b>1,370 commits</b> of design, data model and animation
-          work — the largest thing I have built alone.</p>
-        <div class="meta">2026<br>Private repo</div>
+
+        <a class="project" href="https://github.com/lmoraes9/powerbi-gemini-portfolio" target="_blank" rel="noopener">
+          <div class="shot rv">
+            <img src="img/powerbi.webp" alt="Power BI marketing dashboard with KPI cards, campaign ROI and an AI-written insight table" loading="lazy" width="1600" height="900">
+          </div>
+          <div class="pbody rv">
+            <div class="top"><span class="idx">03</span><span class="meta">2025 · Public repo</span></div>
+            <h3>Power BI × Gemini <span class="arrow" aria-hidden="true">↗</span></h3>
+            <div class="role">BI dashboard with an LLM insight layer</div>
+            <p class="desc">A four-page marketing dashboard where <b>the written narrative comes from
+              an LLM reading the same numbers on screen</b>. Python builds and enriches the dataset,
+              VADER scores sentiment locally, and Gemini turns the aggregates into ranked insights and
+              prioritised tasks.</p>
+            <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span><span>Gemini API</span></div>
+          </div>
+        </a>
+
+        <a class="project" href="https://github.com/lmoraes9/japan" target="_blank" rel="noopener">
+          <div class="shot rv">
+            <img src="img/japan.webp" alt="Japan travel PWA on two phone screens: the day-aware home screen and a day of the itinerary" loading="lazy" width="1600" height="900">
+          </div>
+          <div class="pbody rv">
+            <div class="top"><span class="idx">04</span><span class="meta">2026 · Public repo</span></div>
+            <h3>Japan PWA <span class="arrow" aria-hidden="true">↗</span></h3>
+            <div class="role">Offline-first travel app · Next.js</div>
+            <p class="desc">A sixteen-day itinerary turned into an installable app that <b>works with
+              no signal</b> — the real constraint on the ground. A home screen that knows which day
+              and hour it is, maps, spending tracked in yen and real, and two phones kept in sync
+              through a single trip code.</p>
+            <div class="tags"><span>Next.js</span><span>TypeScript</span><span>PWA</span><span>Google Maps</span><span>Redis</span></div>
+          </div>
+        </a>
+
+        <div class="project">
+          <div class="shot none rv"><span>Client work<br>no public preview</span></div>
+          <div class="pbody rv">
+            <div class="top"><span class="idx">05</span><span class="meta">2026 · Private</span></div>
+            <h3>Vero — Metrics &amp; BI</h3>
+            <div class="role">Internal BI platform · freelance</div>
+            <p class="desc">One access-controlled dashboard consolidating indicators from several
+              systems for a retail team, replacing a spreadsheet routine. Built <b>data model first,
+              interface second</b>, so every number has one definition.</p>
+            <div class="tags"><span>BigQuery</span><span>Prisma</span><span>Next.js</span><span>MariaDB</span></div>
+          </div>
+        </div>
+
       </div>
-
-      <a class="project rv" href="https://github.com/lmoraes9/japan" target="_blank" rel="noopener">
-        <span class="idx">03</span>
-        <div>
-          <h3>Japan PWA <span class="arrow" aria-hidden="true">↗</span></h3>
-          <div class="role">Offline-first travel companion · Next.js</div>
-          <div class="tags"><span>Next.js</span><span>PWA</span><span>Google Maps</span><span>Redis</span></div>
-        </div>
-        <p class="desc">An 18-day itinerary turned into an installable app that works <b>with no
-          signal</b> — the real constraint on the ground in Japan. Maps, schedules and tickets cached
-          locally, mobile-first.</p>
-        <div class="meta">2026<br>Public repo</div>
-      </a>
-
-      <div class="project rv">
-        <span class="idx">04</span>
-        <div>
-          <h3>PrivateDex</h3>
-          <div class="role">Alternative-asset platform · Next.js &amp; Supabase</div>
-          <div class="tags"><span>Next.js</span><span>Supabase</span><span>Recharts</span><span>Postgres</span></div>
-        </div>
-        <p class="desc">Curation, custody and structured exit for graded Pokémon cards treated as an
-          asset class. Client app and back office, written in the language of <b>private banking</b>
-          rather than collecting.</p>
-        <div class="meta">2026<br>Private repo</div>
-      </div>
-
-      <div class="project rv">
-        <span class="idx">05</span>
-        <div>
-          <h3>Vero — Metrics &amp; BI</h3>
-          <div class="role">Internal BI platform · freelance</div>
-          <div class="tags"><span>BigQuery</span><span>Prisma</span><span>Next.js</span><span>MariaDB</span></div>
-        </div>
-        <p class="desc">One restricted dashboard consolidating indicators from several sources for a
-          retail team, replacing a spreadsheet routine. Built with the <b>data model first</b>, the
-          interface second.</p>
-        <div class="meta">2026<br>Private repo</div>
-      </div>
-
-      <a class="project rv" href="https://github.com/lmoraes9/powerbi-gemini-portfolio" target="_blank" rel="noopener">
-        <span class="idx">06</span>
-        <div>
-          <h3>Power BI × Gemini <span class="arrow" aria-hidden="true">↗</span></h3>
-          <div class="role">LLM-generated insight layer</div>
-          <div class="tags"><span>Power BI</span><span>Python</span><span>Gemini API</span></div>
-        </div>
-        <p class="desc">A marketing dashboard where the narrative is written by an LLM from the same
-          numbers on screen — an early look at <b>the problem I later measured</b> with Genie: models
-          are only as good as the semantics you hand them.</p>
-        <div class="meta">2025<br>Public repo</div>
-      </a>
     </div>
   </section>
 
@@ -422,8 +465,8 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
     <div class="shell">
       <div class="sechead">
         <span class="num">02</span>
-        <h2>How I measure my own work</h2>
-        <span class="lede">The Genie project in one chart, because a portfolio claim without a
+        <h2>Proof, not claims</h2>
+        <span class="lede">The Genie project measured properly, because a portfolio claim without a
           baseline is just an opinion.</span>
       </div>
       <div class="case">
@@ -463,11 +506,59 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
     </div>
   </section>
 
+  <!-- ─────────────────────────────────────────────── skills -->
+  <section class="band" id="skills">
+    <div class="shell">
+      <div class="sechead">
+        <span class="num">03</span>
+        <h2>Skills &amp; tools</h2>
+        <span class="lede">Everything I actually use, grouped by what it is for — not a logo wall
+          of things I touched once.</span>
+      </div>
+      <div class="skills">
+        <div class="col">
+          <h4>Languages <em>8</em></h4>
+          <p>Querying, analysis and the code around it.</p>
+          <ul class="rv"><li class="core">SQL</li><li class="core">Python</li><li class="core">TypeScript</li><li class="core">JavaScript</li><li class="core">DAX</li><li class="core">M / Power Query</li><li>HTML &amp; CSS</li><li>Bash</li></ul>
+        </div>
+        <div class="col">
+          <h4>Data platforms <em>9</em></h4>
+          <p>Where the data lives and how it is governed.</p>
+          <ul class="rv"><li class="core">Databricks</li><li class="core">Unity Catalog</li><li class="core">Azure</li><li class="core">BigQuery</li><li>AWS</li><li class="core">PostgreSQL</li><li class="core">Supabase</li><li>MariaDB</li><li>Hadoop</li></ul>
+        </div>
+        <div class="col">
+          <h4>Analytics &amp; BI <em>9</em></h4>
+          <p>Turning rows into something a decision can rest on.</p>
+          <ul class="rv"><li class="core">Power BI</li><li class="core">Data modeling</li><li class="core">Dimensional modeling</li><li class="core">Data governance</li><li class="core">pandas</li><li>NumPy</li><li>scikit-learn</li><li class="core">Statistics</li><li class="core">Excel (advanced)</li></ul>
+        </div>
+        <div class="col">
+          <h4>AI &amp; automation <em>7</em></h4>
+          <p>Building with models — and checking what they actually get right.</p>
+          <ul class="rv"><li class="core">Claude Code</li><li class="core">Databricks Genie</li><li class="core">Prompt engineering</li><li class="core">Text-to-SQL evaluation</li><li>Gemini API</li><li>NLP &amp; sentiment</li><li class="core">LLM-assisted development</li></ul>
+        </div>
+        <div class="col">
+          <h4>Building products <em>9</em></h4>
+          <p>The interface, the API and the deploy around the data.</p>
+          <ul class="rv"><li class="core">React Native</li><li class="core">Expo</li><li class="core">Next.js</li><li class="core">React</li><li class="core">REST APIs</li><li class="core">Git &amp; GitHub</li><li class="core">Vercel</li><li>Prisma</li><li>Django</li></ul>
+        </div>
+        <div class="col">
+          <h4>Ways of working <em>6</em></h4>
+          <p>Engineering discipline from the factory floor, applied to analytics.</p>
+          <ul class="rv"><li class="core">Six Sigma Black Belt</li><li class="core">Certified ScrumMaster</li><li class="core">Stakeholder management</li><li class="core">Data storytelling</li><li class="core">Agile</li><li class="core">English &amp; Portuguese</li></ul>
+        </div>
+      </div>
+      <div class="skills-key">
+        <span><b>Filled</b> — daily tools, used on the projects above</span>
+        <span>Outlined — reached for when the job calls for it</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ─────────────────────────────────────────────── career -->
   <section class="band" id="career">
     <div class="shell">
       <div class="sechead">
-        <span class="num">03</span>
+        <span class="num">04</span>
         <h2>Career</h2>
         <span class="lede">From planning vehicle programmes at Ford to governing data for retail
           logistics in the United States.</span>
@@ -512,43 +603,6 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
     </div>
   </section>
 
-  <!-- ─────────────────────────────────────────────── skills -->
-  <section class="band" id="skills">
-    <div class="shell">
-      <div class="sechead">
-        <span class="num">04</span>
-        <h2>Toolkit</h2>
-        <span class="lede">What I reach for, grouped by what it is actually for.</span>
-      </div>
-      <div class="skills">
-        <div class="col rv">
-          <h4>Data &amp; analytics</h4>
-          <ul>
-            <li>SQL</li><li>Python</li><li>Databricks</li><li>Unity Catalog</li><li>Power BI</li>
-            <li>BigQuery</li><li>AWS</li><li>Azure</li><li>pandas</li><li>scikit-learn</li>
-            <li>Hadoop</li><li>Data modeling</li>
-          </ul>
-          <p>Modeling, governance, and the glossary work that makes a metric mean one thing.</p>
-        </div>
-        <div class="col rv">
-          <h4>Building</h4>
-          <ul>
-            <li>TypeScript</li><li>React Native</li><li>Expo</li><li>Next.js</li><li>Supabase</li>
-            <li>Prisma</li><li>Postgres</li><li>Django</li><li>Git</li><li>Claude Code</li>
-          </ul>
-          <p>Shipping the product around the data — mobile, web and the automation in between.</p>
-        </div>
-        <div class="col rv">
-          <h4>Ways of working</h4>
-          <ul>
-            <li>Six Sigma Black Belt</li><li>Certified ScrumMaster</li><li>Agile</li>
-            <li>Stakeholder work</li><li>Storytelling</li><li>English · Portuguese</li>
-          </ul>
-          <p>Engineering discipline from the factory floor, applied to analytics.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ─────────────────────────────────────────────── education -->
   <section class="band">
