@@ -238,7 +238,7 @@ section.band { border-bottom: 1px solid var(--line); }
 
 /* ── skills ──────────────────────────────────────────── */
 .skills {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
   background: var(--line); border: 1px solid var(--line);
   margin-bottom: 18px;
 }
@@ -259,7 +259,8 @@ section.band { border-bottom: 1px solid var(--line); }
 .skills li:hover { border-color: var(--accent); color: var(--ink); }
 .skills-key { font: 400 12px/1.6 var(--mono); color: var(--dim); padding-bottom: clamp(40px,5vw,64px); display: flex; gap: 18px; flex-wrap: wrap; }
 .skills-key b { color: var(--ink); font-weight: 400; border: 1px solid #3a3a3f; background: #16161a; padding: 3px 7px; }
-@media (max-width: 980px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1180px) { .skills { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 920px) { .skills { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 680px) { .skills { grid-template-columns: 1fr; } }
 
 /* ── education ───────────────────────────────────────────────────────── */
@@ -321,10 +322,11 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
       <h1>Data that<br>people<br><span>actually use</span></h1>
       <div class="hero-foot">
         <div>
-          <p>I'm <b>Leonardo Moraes</b>. For twelve years I have turned messy operational data into
-            decisions people act on — at <b>Ford</b>, <b>Rede D'Or</b>, <b>Stefanini</b> and now
-            <b>Riverstone Logistics</b> in Charlotte. Then I build the thing that uses it: the
-            dashboard, the web or mobile app, the AI layer on top of a model I designed myself.</p>
+          <p>I'm <b>Leonardo Moraes</b>, a senior data analyst with <b>nine years in data and BI</b>
+            and fifteen in industry — <b>Ford</b>, <b>Rede D'Or</b>, <b>Stefanini</b>, now
+            <b>Riverstone Logistics</b> in Charlotte. I turn messy operational data into decisions
+            people act on, then build the thing that uses it: the dashboard, the web or mobile app,
+            the AI layer on top of a model I designed myself.</p>
           <div class="cta">
             <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
             <a class="btn" href="#skills">Skills &amp; tools</a>
@@ -347,12 +349,12 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
   <div class="stats-wrap">
     <div class="stats">
       <div class="stat">
-        <div class="v"><span data-count="12">12</span></div>
-        <div class="k">Years turning data into decisions</div>
+        <div class="v"><span data-count="9">9</span><em>+</em></div>
+        <div class="k">Years in data, BI and strategic planning</div>
       </div>
       <div class="stat">
-        <div class="v"><span data-count="5">5</span></div>
-        <div class="k">Industries: automotive, healthcare, events, retail, logistics</div>
+        <div class="v"><span data-count="6">6</span></div>
+        <div class="k">Industries: automotive, healthcare, events, IT services, retail, logistics</div>
       </div>
       <div class="stat">
         <div class="v"><span data-count="5">5</span></div>
@@ -517,24 +519,29 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
       </div>
       <div class="skills">
         <div class="col">
-          <h4>Languages <em>8</em></h4>
+          <h4>Languages &amp; querying <em>10</em></h4>
           <p>Querying, analysis and the code around it.</p>
-          <ul class="rv"><li class="core">SQL</li><li class="core">Python</li><li class="core">TypeScript</li><li class="core">JavaScript</li><li class="core">DAX</li><li class="core">M / Power Query</li><li>HTML &amp; CSS</li><li>Bash</li></ul>
+          <ul class="rv"><li class="core">SQL</li><li class="core">T-SQL</li><li class="core">PL/SQL</li><li class="core">Python</li><li class="core">TypeScript</li><li class="core">JavaScript</li><li class="core">DAX</li><li class="core">M / Power Query</li><li>HTML &amp; CSS</li><li>Bash</li></ul>
         </div>
         <div class="col">
-          <h4>Data platforms <em>9</em></h4>
-          <p>Where the data lives and how it is governed.</p>
-          <ul class="rv"><li class="core">Databricks</li><li class="core">Unity Catalog</li><li class="core">Azure</li><li class="core">BigQuery</li><li>AWS</li><li class="core">PostgreSQL</li><li class="core">Supabase</li><li>MariaDB</li><li>Hadoop</li></ul>
+          <h4>Data platforms <em>13</em></h4>
+          <p>Where the data lives, and how it is governed.</p>
+          <ul class="rv"><li class="core">Microsoft SQL Server</li><li class="core">Databricks</li><li class="core">Unity Catalog</li><li class="core">Azure</li><li class="core">Azure Data Factory</li><li class="core">AWS</li><li>Amazon Athena</li><li class="core">BigQuery</li><li>Snowflake</li><li class="core">PostgreSQL</li><li class="core">Supabase</li><li>MariaDB</li><li>Hadoop</li></ul>
         </div>
         <div class="col">
-          <h4>Analytics &amp; BI <em>9</em></h4>
+          <h4>BI &amp; visualization <em>6</em></h4>
+          <p>Dashboards people actually open on a Monday.</p>
+          <ul class="rv"><li class="core">Power BI</li><li class="core">Tableau</li><li>Amazon QuickSight</li><li class="core">Excel (advanced)</li><li class="core">Data storytelling</li><li class="core">Executive reporting</li></ul>
+        </div>
+        <div class="col">
+          <h4>Modeling &amp; pipelines <em>10</em></h4>
           <p>Turning rows into something a decision can rest on.</p>
-          <ul class="rv"><li class="core">Power BI</li><li class="core">Data modeling</li><li class="core">Dimensional modeling</li><li class="core">Data governance</li><li class="core">pandas</li><li>NumPy</li><li>scikit-learn</li><li class="core">Statistics</li><li class="core">Excel (advanced)</li></ul>
+          <ul class="rv"><li class="core">Data modeling</li><li class="core">Dimensional modeling</li><li class="core">Data governance</li><li class="core">Data quality</li><li class="core">ETL</li><li class="core">pandas</li><li>NumPy</li><li>scikit-learn</li><li class="core">Statistics</li><li class="core">Web scraping</li></ul>
         </div>
         <div class="col">
-          <h4>AI &amp; automation <em>7</em></h4>
+          <h4>AI &amp; automation <em>8</em></h4>
           <p>Building with models — and checking what they actually get right.</p>
-          <ul class="rv"><li class="core">Claude Code</li><li class="core">Databricks Genie</li><li class="core">Prompt engineering</li><li class="core">Text-to-SQL evaluation</li><li>Gemini API</li><li>NLP &amp; sentiment</li><li class="core">LLM-assisted development</li></ul>
+          <ul class="rv"><li class="core">Claude Code</li><li class="core">Databricks Genie</li><li class="core">Prompt engineering</li><li class="core">Text-to-SQL evaluation</li><li>Gemini API</li><li>NLP &amp; sentiment</li><li>Power Automate</li><li>Pipedrive CRM</li></ul>
         </div>
         <div class="col">
           <h4>Building products <em>9</em></h4>
@@ -542,9 +549,14 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
           <ul class="rv"><li class="core">React Native</li><li class="core">Expo</li><li class="core">Next.js</li><li class="core">React</li><li class="core">REST APIs</li><li class="core">Git &amp; GitHub</li><li class="core">Vercel</li><li>Prisma</li><li>Django</li></ul>
         </div>
         <div class="col">
-          <h4>Ways of working <em>6</em></h4>
+          <h4>Ways of working <em>7</em></h4>
           <p>Engineering discipline from the factory floor, applied to analytics.</p>
-          <ul class="rv"><li class="core">Six Sigma Black Belt</li><li class="core">Certified ScrumMaster</li><li class="core">Stakeholder management</li><li class="core">Data storytelling</li><li class="core">Agile</li><li class="core">English &amp; Portuguese</li></ul>
+          <ul class="rv"><li class="core">Six Sigma Black Belt</li><li class="core">Certified ScrumMaster</li><li class="core">Agile &amp; Scrum</li><li class="core">Kanban</li><li class="core">Project management</li><li class="core">Process optimisation</li><li class="core">Stakeholder management</li></ul>
+        </div>
+        <div class="col">
+          <h4>Languages <em>2</em></h4>
+          <p>Working across Brazilian and US teams, every day.</p>
+          <ul class="rv"><li class="core">Portuguese — native</li><li class="core">English — full professional</li></ul>
         </div>
       </div>
       <div class="skills-key">
@@ -560,45 +572,62 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
       <div class="sechead">
         <span class="num">04</span>
         <h2>Career</h2>
-        <span class="lede">From planning vehicle programmes at Ford to governing data for retail
-          logistics in the United States.</span>
+        <span class="lede">Fifteen years in industry, the last nine in data and BI — from planning
+          vehicle programmes at Ford to governing logistics data in the United States.</span>
       </div>
 
       <div class="job now rv">
         <div class="co">Riverstone Logistics<small>Business Intelligence Analyst</small></div>
-        <div class="what">Logistics data for deliveries to <b>Lowe's and IKEA</b>: collecting,
-          reconciling and modelling across systems, each with its own business rules. Dashboards plus
-          internal web apps on Azure where BI tools run out of road.</div>
+        <div class="what">Logistics data for deliveries to <b>Lowe's and IKEA</b>, each client with
+          its own business rules: collecting, reconciling and modelling across systems, then
+          dashboards in Power BI and internal web apps on <b>Azure</b> where BI tools run out of
+          road. Python automates the collection and the repetitive reporting.</div>
         <div class="when">Jul 2025 — present<br>Charlotte, NC</div>
       </div>
 
       <div class="job rv">
         <div class="co">Stefanini Group<small>Senior Data Analyst</small></div>
-        <div class="what">Analysis across <b>millions of customers</b>, turned into dashboards that a
-          non-technical reader could act on. AWS and SQL.</div>
+        <div class="what">Analysis across <b>millions of customers</b> turned into dashboards a
+          non-technical reader could act on, with ETL on AWS — Athena and QuickSight — and Python
+          handling large-scale ingestion and transformation.</div>
         <div class="when">Dec 2024 — Jul 2025<br>São Paulo, BR</div>
       </div>
 
       <div class="job rv">
-        <div class="co">Rede D'Or São Luiz<small>Data &amp; Process Analyst</small></div>
-        <div class="what">Real-time dashboards replacing manual reporting, plus business cases taken
-          to <b>C-level</b>. Led the data side of a hospital system implementation.</div>
+        <div class="co">Rede D'Or São Luiz<small>Data Analyst &amp; Project Management Officer</small></div>
+        <div class="what">Real-time dashboards replacing manual reporting in one of Brazil's largest
+          private hospital networks, and business cases taken to <b>board and C-level</b>. Led the
+          data side of <b>greenfield and brownfield hospital builds</b>, from feasibility study to
+          delivery.</div>
         <div class="when">Dec 2023 — Dec 2024<br>São Paulo, BR</div>
       </div>
 
       <div class="job rv">
-        <div class="co">Zig — The Global Funtech<small>Process &amp; Data Analyst</small></div>
-        <div class="what">Mapped and optimised operational processes with data, and ran the
-          continuous-improvement projects that came out of them, including a <b>data migration</b>.</div>
+        <div class="co">Zig — The Global Funtech<small>Data Analyst &amp; Project Management Officer</small></div>
+        <div class="what">Implemented Pipedrive CRM from scratch — funnels, rules, automations — and
+          ran the full data migration into it. Built a data-backed support bot that
+          <b>resolved 70% of cases with no human involved</b>, on top of process mapping and the
+          continuous-improvement projects that came out of it.</div>
         <div class="when">Nov 2021 — Dec 2023<br>São Paulo, BR</div>
       </div>
 
       <div class="job rv">
         <div class="co">Ford Motor Company<small>Business &amp; Strategic Planning Engineer</small></div>
-        <div class="what">Planned future South America vehicle programmes on data: volumes, content
-          and feasibility. Where the <b>Six Sigma Black Belt</b> and the habit of defending a number
-          in front of executives come from.</div>
-        <div class="when">2010 — 2021 · 7 yrs 11 mos<br>São Bernardo do Campo, BR</div>
+        <div class="what">Planned future South America vehicle programmes on data: timing from
+          prototype to launch, production acceleration curves per plant, and <b>total cost models</b>
+          for each launch — staffing, quality actions, materials, scrap. Where the
+          <b>Six Sigma Black Belt</b> and the habit of defending a number in front of executives come
+          from.</div>
+        <div class="when">Oct 2013 — Mar 2021<br>São Bernardo do Campo, BR</div>
+      </div>
+
+      <div class="job rv">
+        <div class="co">MSX International<small>Project Analyst · automotive quality</small></div>
+        <div class="what">Quality assurance on new-model pilot assemblies for a major carmaker:
+          capturing and tracking production issues to resolution with global teams, and running the
+          evaluation-drive fleet — selecting and training drivers, designing city, highway and
+          off-road routes. Started at <b>Ford as an intern</b> on the same fleet in 2010.</div>
+        <div class="when">Jul 2011 — May 2013<br>São Paulo, BR</div>
       </div>
     </div>
   </section>
