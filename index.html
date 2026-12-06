@@ -170,6 +170,44 @@ section.band { border-bottom: 1px solid var(--line); }
   background-image: repeating-linear-gradient(135deg, #141417 0 10px, #0f0f11 10px 20px);
 }
 .shot.none span { font: 400 11.5px/1.7 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+
+/* ── carousel: several screenshots per card, swipe or arrows ──────────── */
+.car .track {
+  display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain;
+}
+.car .track::-webkit-scrollbar { display: none; }
+.car .track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+/* the hover zoom fights a scrolling track, so carousels opt out of it */
+.project:hover .car .track img, .project:focus-within .car .track img { transform: none; }
+.cbtn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 34px; height: 34px; display: grid; place-items: center; padding: 0;
+  background: rgba(12,12,13,.66); border: 1px solid rgba(242,240,236,.18); color: var(--ink);
+  font: 400 17px/1 var(--mono); cursor: pointer; opacity: 0;
+  transition: opacity .25s ease, background .25s ease, border-color .25s ease;
+}
+.car:hover .cbtn, .cbtn:focus-visible { opacity: 1; }
+.cbtn:hover { background: var(--accent); border-color: var(--accent); }
+.cbtn[disabled] { opacity: 0 !important; pointer-events: none; }
+.cbtn.prev { left: 10px; } .cbtn.next { right: 10px; }
+.car .count {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  font: 400 10.5px/1 var(--mono); letter-spacing: .12em; color: var(--dim);
+  background: rgba(12,12,13,.66); border: 1px solid var(--line); padding: 5px 7px;
+}
+.dots { position: absolute; left: 0; right: 0; bottom: 11px; z-index: 2; display: flex; justify-content: center; gap: 6px; }
+.dots button {
+  width: 20px; height: 3px; padding: 0; border: 0; cursor: pointer;
+  background: rgba(242,240,236,.3); transition: background .25s ease;
+}
+.dots button.on { background: var(--accent); }
+.dots button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+@media (hover: none) { .cbtn { display: none; } }
+
+/* the title carries the outbound link, so the card itself is not one big anchor */
+.plink { color: inherit; text-decoration: none; }
+.plink:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .pbody { padding: 22px clamp(18px, 2vw, 26px) 26px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
 .project.feat .pbody { justify-content: center; padding-block: clamp(24px, 3vw, 40px); }
 .pbody .top { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
@@ -379,47 +417,73 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
 
       <div class="works">
 
-        <a class="project feat" href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">
-          <div class="shot rv">
-            <img src="img/genie.webp" alt="Databricks Genie answering a business question over the governed gold layer" loading="lazy" width="1600" height="900">
+        <div class="project feat">
+          <div class="shot car rv" data-car>
+            <div class="track">
+              <img src="img/genie.webp" alt="Databricks Genie answering a business question over the governed gold layer" loading="lazy" width="1600" height="900">
+              <img src="img/lineage.webp" alt="Unity Catalog lineage graph for the governed gold layer" loading="lazy" width="1600" height="900">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
           </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">01</span><span class="meta">2026 · Public repo</span></div>
-            <h3>Olist × Databricks Genie <span class="arrow" aria-hidden="true">↗</span></h3>
-            <div class="role">Data governance · Unity Catalog · text-to-SQL</div>
+            <div class="top"><span class="idx">01</span><span class="meta">2026 &middot; Public repo</span></div>
+            <h3><a class="plink" href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">Olist &times; Databricks Genie <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="role">Data governance &middot; Unity Catalog &middot; text-to-SQL</div>
             <p class="desc">Does documentation make an AI more accurate? I built two Databricks Genie
-              spaces over the same Brazilian e-commerce data — one on the raw schema, one on a
-              governed layer with a data dictionary, a business glossary and declared keys — and
+              spaces over the same Brazilian e-commerce data &mdash; one on the raw schema, one on a
+              governed layer with a data dictionary, a business glossary and declared keys &mdash; and
               asked both the same ten business questions. <b>The governed layer more than doubled the
               correct answers</b>, with the right SQL answer written before the test so the score
               could not move.</p>
             <div class="tags"><span>Databricks</span><span>Unity Catalog</span><span>Python</span><span>SQL</span><span>Metadata-as-code</span></div>
           </div>
-        </a>
+        </div>
 
         <div class="project">
-          <div class="shot rv">
-            <img src="img/rpgym.webp" alt="RPGym on three phone screens: training home, card battle and character sheet" loading="lazy" width="1600" height="900">
+          <div class="shot car rv" data-car>
+            <div class="track">
+              <img src="img/rpgym.webp" alt="RPGym: training home, card battle and character sheet" loading="lazy" width="1600" height="900">
+              <img src="img/rpgym-2.webp" alt="RPGym: deck builder, a card zoomed mid-duel and the card shop" loading="lazy" width="1600" height="900">
+              <img src="img/rpgym-3.webp" alt="RPGym: season campaign map, a victory screen and the inventory" loading="lazy" width="1600" height="900">
+              <img src="img/rpgym-4.webp" alt="RPGym: guild feed, character stats and the item shop" loading="lazy" width="1600" height="900">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
           </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">02</span><span class="meta">2026 · Private repo</span></div>
-            <h3>RPGym</h3>
-            <div class="role">Mobile app · React Native &amp; Expo</div>
-            <p class="desc">A gym tracker that plays like a role-playing game: workouts become quests
-              and progression is a character sheet. I designed the data model, the in-game economy and
-              the pixel-art pipeline, and built it for iOS and Android. <b>1,370 commits</b>, nights
-              and weekends.</p>
-            <div class="tags"><span>TypeScript</span><span>React Native</span><span>Expo</span><span>Supabase</span><span>Postgres</span></div>
+            <div class="top"><span class="idx">02</span><span class="meta">Live &middot; App Store &amp; Google Play</span></div>
+            <h3><a class="plink" href="https://play.google.com/store/apps/details?id=com.leonardo.rpgym" target="_blank" rel="noopener">RPGym <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="role">Shipped mobile product &middot; React Native &amp; Expo &middot; iOS + Android</div>
+            <p class="desc"><b>A finished product with people training on it every day</b>, not a
+              portfolio demo. XP comes from GPS-verified presence at a real gym rather than from
+              self-reported sets, so a character's strength is attendance that actually happened.
+              Accounts with sign-up, sign-in and sessions; a free tier and a paid Premium track;
+              in-app purchases; eight-week seasons, PvP, guilds; offline-first training that
+              reconciles when signal returns; full Portuguese/English parity. I designed the data
+              model, the in-game economy and the pixel-art pipeline, and shipped both stores myself.
+              <b>1,370 commits</b>, nights and weekends.</p>
+            <div class="tags"><span>TypeScript</span><span>React Native</span><span>Expo</span><span>Supabase</span><span>Postgres</span><span>In-app purchases</span><span>Health Connect</span></div>
           </div>
         </div>
 
-        <a class="project" href="https://github.com/lmoraes9/powerbi-gemini-portfolio" target="_blank" rel="noopener">
-          <div class="shot rv">
-            <img src="img/powerbi.webp" alt="Power BI marketing dashboard with KPI cards, campaign ROI and an AI-written insight table" loading="lazy" width="1600" height="900">
+        <div class="project">
+          <div class="shot car rv" data-car>
+            <div class="track">
+              <img src="img/powerbi.webp" alt="Power BI marketing dashboard with KPI cards, campaign ROI and an AI-written insight table" loading="lazy" width="1600" height="900">
+              <img src="img/powerbi-2.webp" alt="Power BI page: user acquisition funnel by stage" loading="lazy" width="1600" height="900">
+              <img src="img/powerbi-3.webp" alt="Power BI page: user feedback scored for sentiment" loading="lazy" width="1600" height="900">
+              <img src="img/powerbi-4.webp" alt="Power BI page: supplier performance view" loading="lazy" width="1600" height="900">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
           </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">03</span><span class="meta">2025 · Public repo</span></div>
-            <h3>Power BI × Gemini <span class="arrow" aria-hidden="true">↗</span></h3>
+            <div class="top"><span class="idx">03</span><span class="meta">2025 &middot; Public repo</span></div>
+            <h3><a class="plink" href="https://github.com/lmoraes9/powerbi-gemini-portfolio" target="_blank" rel="noopener">Power BI &times; Gemini <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
             <div class="role">BI dashboard with an LLM insight layer</div>
             <p class="desc">A four-page marketing dashboard where <b>the written narrative comes from
               an LLM reading the same numbers on screen</b>. Python builds and enriches the dataset,
@@ -427,30 +491,38 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
               prioritised tasks.</p>
             <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span><span>Gemini API</span></div>
           </div>
-        </a>
+        </div>
 
-        <a class="project" href="https://github.com/lmoraes9/japan" target="_blank" rel="noopener">
-          <div class="shot rv">
-            <img src="img/japan.webp" alt="Japan travel PWA on two phone screens: the day-aware home screen and a day of the itinerary" loading="lazy" width="1600" height="900">
+        <div class="project">
+          <div class="shot car rv" data-car>
+            <div class="track">
+              <img src="img/japan.webp" alt="Japan travel PWA: the day-aware home screen and a day of the itinerary" loading="lazy" width="1600" height="900">
+              <img src="img/japan-3d.webp" alt="Japan travel PWA: hand-built 3D maps of Fushimi Inari and Osaka Castle" loading="lazy" width="1600" height="900">
+              <img src="img/japan-2.webp" alt="Japan travel PWA: the next-step street screen and the sixteen-day itinerary" loading="lazy" width="1600" height="900">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
           </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">04</span><span class="meta">2026 · Public repo</span></div>
-            <h3>Japan PWA <span class="arrow" aria-hidden="true">↗</span></h3>
-            <div class="role">Offline-first travel app · Next.js</div>
+            <div class="top"><span class="idx">04</span><span class="meta">2026 &middot; Public repo</span></div>
+            <h3><a class="plink" href="https://github.com/lmoraes9/japan" target="_blank" rel="noopener">Japan PWA <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="role">Offline-first travel app &middot; Next.js &middot; Three.js</div>
             <p class="desc">A sixteen-day itinerary turned into an installable app that <b>works with
-              no signal</b> — the real constraint on the ground. A home screen that knows which day
-              and hour it is, maps, spending tracked in yen and real, and two phones kept in sync
-              through a single trip code.</p>
-            <div class="tags"><span>Next.js</span><span>TypeScript</span><span>PWA</span><span>Google Maps</span><span>Redis</span></div>
+              no signal</b> &mdash; the real constraint on the ground. A home screen that knows which day
+              and hour it is, spending tracked in yen and real, two phones kept in sync through a
+              single trip code, and <b>sixteen landmarks modelled as navigable 3D maps</b> built in
+              Three.js, so you can see where you are going before you get there.</p>
+            <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Three.js</span><span>PWA</span><span>Google Maps</span><span>Redis</span></div>
           </div>
-        </a>
+        </div>
 
         <div class="project">
           <div class="shot none rv"><span>Client work<br>no public preview</span></div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">05</span><span class="meta">2026 · Private</span></div>
-            <h3>Vero — Metrics &amp; BI</h3>
-            <div class="role">Internal BI platform · freelance</div>
+            <div class="top"><span class="idx">05</span><span class="meta">2026 &middot; Private</span></div>
+            <h3>Vero &mdash; Metrics &amp; BI</h3>
+            <div class="role">Internal BI platform &middot; freelance</div>
             <p class="desc">One access-controlled dashboard consolidating indicators from several
               systems for a retail team, replacing a spreadsheet routine. Built <b>data model first,
               interface second</b>, so every number has one definition.</p>
@@ -698,6 +770,53 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
       io.observe(el);
     });
   }
+
+  /* carousels: native scroll-snap does the swiping, JS only adds arrows,
+     dots and the counter, so the images are all reachable without scripting */
+  document.querySelectorAll("[data-car]").forEach(function (car) {
+    var track = car.querySelector(".track");
+    var imgs  = track.children, n = imgs.length;
+    if (n < 2) return;
+    var dots = car.querySelector(".dots");
+    var prev = car.querySelector(".prev"), next = car.querySelector(".next");
+    var count = document.createElement("span");
+    count.className = "count"; car.appendChild(count);
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Screenshot " + (i + 1) + " of " + n);
+      b.dataset.i = i;
+      dots.appendChild(b);
+    }
+    /* `cur` is the intended slide, not the measured one: a smooth scroll is still
+       in flight when an impatient second click arrives, and reading scrollLeft
+       there would land on the slide we just left */
+    var cur = 0;
+    function paint() {
+      for (var k = 0; k < n; k++) dots.children[k].classList.toggle("on", k === cur);
+      prev.disabled = cur <= 0; next.disabled = cur >= n - 1;
+      count.textContent = (cur + 1) + " / " + n;
+    }
+    function sync() {
+      cur = Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+      paint();
+    }
+    function go(i) {
+      cur = Math.min(n - 1, Math.max(0, i));
+      paint();
+      track.scrollTo({ left: cur * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    }
+    prev.addEventListener("click", function () { go(cur - 1); });
+    next.addEventListener("click", function () { go(cur + 1); });
+    dots.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (b) go(+b.dataset.i);
+    });
+    var t; track.addEventListener("scroll", function () {
+      clearTimeout(t); t = setTimeout(sync, 70);
+    }, { passive: true });
+    addEventListener("resize", sync);
+    sync();
+  });
 
   /* scroll progress + nav highlight */
   var bar = document.getElementById("progress");
