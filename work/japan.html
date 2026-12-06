@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan PWA — Leonardo Moraes</title>
+<meta name="description" content="A sixteen-day Japan itinerary turned into an installable, offline-first app, with sixteen landmarks modelled as navigable 3D maps.">
+<meta name="author" content="Leonardo Moraes">
+<meta property="og:title" content="Japan PWA — Leonardo Moraes">
+<meta property="og:description" content="A sixteen-day Japan itinerary turned into an installable, offline-first app, with sixteen landmarks modelled as navigable 3D maps.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lmoraes9.github.io/work/japan.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0d'/%3E%3Crect x='4' y='18' width='4' height='10' fill='%23e4322b'/%3E%3Crect x='11' y='12' width='4' height='16' fill='%23f2f0ec'/%3E%3Crect x='18' y='15' width='4' height='13' fill='%23f2f0ec'/%3E%3Crect x='25' y='6' width='4' height='22' fill='%23e4322b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <a class="brand" href="../index.html">Leonardo Moraes<i>.</i></a>
+    <nav class="nav">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#career">Career</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</div>
+
+<main id="top">
+
+  <header class="band casehead">
+    <div class="shell">
+      <a class="back" href="../index.html#work">&#8592; All work</a>
+      <span class="num">04</span>
+      <h1>Japan PWA</h1>
+      <div class="role">Offline-first travel app &middot; Next.js &amp; Three.js &middot; 2026</div>
+      <div class="linkrow"><a class="btn primary" href="https://github.com/lmoraes9/japan" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
+      <p class="lede">A sixteen-day itinerary turned into an installable app that <b>works with no signal</b> &mdash; the real constraint on the ground, where you are underground more often than not. It knows which day and hour it is, tracks spending in yen and real, keeps two phones in sync through a single trip code, and models <b>sixteen landmarks as navigable 3D maps</b> so you can see where you are going before you get there.</p>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="shell">
+      <div class="shot car bigshot rv" data-car>
+            <div class="track">
+              <img src="../img/japan.webp" alt="Japan travel PWA: the day-aware home screen and a day of the itinerary" width="1600" height="900">
+              <img src="../img/japan-3d.webp" alt="Japan travel PWA: hand-built 3D maps of Fushimi Inari and Osaka Castle" width="1600" height="900" loading="lazy">
+              <img src="../img/japan-2.webp" alt="Japan travel PWA: the next-step street screen and the sixteen-day itinerary" width="1600" height="900" loading="lazy">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
+          </div>
+      <div class="facts rv">
+        <div class="f"><span class="n">16</span><span class="k">days planned</span></div>
+        <div class="f"><span class="n">16</span><span class="k">landmarks in 3D</span></div>
+        <div class="f"><span class="n">2</span><span class="k">phones in sync</span></div>
+        <div class="f"><span class="n">0</span><span class="k">signal required</span></div>
+      </div>
+      <div class="caseblocks rv">
+        <div class="blk">
+          <h3>The constraint that shaped it</h3>
+          <p>Every travel app assumes a connection. In Japan you spend half the
+            day in a subway tunnel or a basement arcade, and roaming is the one thing you cannot plan
+            around. So the app is <b>local-first</b>: everything renders from data already on the
+            device, and the network is treated as an optimisation, never a requirement.</p>
+          <p>Maps degrade to a numbered list with deep links. The exchange rate is cached. Spending,
+            checklists, favourites and notes are written locally and reconciled when signal returns.
+            Two phones share a trip code and converge on whatever changed.</p>
+        </div>
+        <div class="blk">
+          <h3>The screen that does the work</h3>
+          <p><b>&ldquo;Now&rdquo;</b> is the home screen, and it is the only one that
+            matters when you are tired at a station. It works out which day of the trip it is and
+            what time it is in Japan, shows where you are in the plan, the next stop with a navigate
+            button, and countdowns for flights, Shinkansen and the tax-free deadline at Haneda.</p>
+          <p>Before the trip starts, the same screen becomes a departure countdown with the
+            pre-travel checklist. One component, two jobs, no settings to flip.</p>
+        </div>
+        <div class="blk wide">
+          <h3>Sixteen landmarks, modelled by hand</h3>
+          <p>Photographs tell you what a place looks like. They do not tell you
+            that the Fushimi Inari torii path climbs a mountain for two hours, or where the entrance
+            to Osaka Castle sits relative to the moat. So sixteen of them are built as
+            <b>navigable 3D scenes in Three.js</b> &mdash; terrain, buildings, instanced vegetation,
+            numbered waypoints you tap to fly the camera to a spot and read what is there.</p>
+          <p>Each scene is generated from a description rather than modelled in a 3D tool, with a
+            quality toggle so a mid-range phone can still run it, and a performance HUD during
+            development to keep the draw calls honest.</p>
+        </div>
+        <div class="blk">
+          <h3>The rest of it</h3>
+          <ul>
+            <li><b>Itinerary</b> &mdash; sixteen days with times, history, food and per-stop notes.</li>
+            <li><b>Spending</b> &mdash; logged in yen, converted to real, split by day and category.</li>
+            <li><b>Guides</b> &mdash; tax-free rules, konbini, stations, emergency, Japanese phrases on a
+              screen big enough to show a shop assistant.</li>
+            <li><b>Station maps</b> &mdash; interior layouts for the ones that are genuinely confusing.</li>
+          </ul>
+        </div>
+        <div class="blk">
+          <h3>Stack</h3>
+          <div class="tags"><span>Next.js</span><span>TypeScript</span><span>React</span><span>Three.js</span><span>Serwist PWA</span><span>Google Maps API</span><span>Upstash Redis</span><span>Tailwind</span><span>Vercel</span></div>
+        </div>
+      </div>
+      <div class="nextnav">
+        <a href="../index.html#work">&#8592; Back to all work</a>
+        <a href="vero.html">Next: <b>Vero &mdash; Metrics &amp; BI</b> &#8594;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="shell contact">
+      <h2>Let's talk about<br><span>your data problem</span></h2>
+      <p>Governance, modeling, dashboards &mdash; or the product that has to sit on top of them.
+        The fastest way to reach me is LinkedIn.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/moraesleo/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/lmoraes9" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="shell">
+      <footer class="foot">
+        <span>&copy; <span id="yr">2026</span> Leonardo Moraes &middot; Charlotte, NC &amp; Santo Andr&eacute;, BR</span>
+        <span>Built by hand with Claude Code &middot; <a href="https://github.com/lmoraes9/lmoraes9.github.io" target="_blank" rel="noopener">source</a></span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+<script src="../site.js?v=2" defer></script>
+</body>
+</html>

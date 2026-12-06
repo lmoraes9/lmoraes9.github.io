@@ -14,326 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
-<style>
-/* ──────────────────────────────────────────────────────────────────────────
-   Leonardo Moraes · portfolio
-   Direction: Swiss grid + heavy display type on a dark ground, with live data
-   motifs (animated counters, canvas bar-grid) borrowed from an analyst's screen.
-   Layout: 12-column rule-lined grid; every section edge is a visible 1px line.
-   ────────────────────────────────────────────────────────────────────────── */
-:root {
-  color-scheme: dark;
-  --bg:      #0c0c0d;
-  --panel:   #121214;
-  --ink:     #f2f0ec;
-  --dim:     #8e8e89;
-  --line:    #262629;
-  --accent:  #e4322b;
-  --signal:  #3ad18b;
-  --display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --gutter:  clamp(16px, 4vw, 56px);
-  --maxw:    1280px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--display); font-size: 16px; line-height: 1.55;
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
-}
-a { color: inherit; }
-::selection { background: var(--accent); color: #fff; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.shell { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); }
-.rule { border-top: 1px solid var(--line); }
-
-/* ── top bar ─────────────────────────────────────────────────────────── */
-.topbar {
-  position: sticky; top: 0; z-index: 60; background: rgba(12,12,13,.86);
-  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
-}
-.topbar .inner {
-  max-width: var(--maxw); margin: 0 auto; padding: 13px var(--gutter);
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-}
-.brand { font: 600 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
-.brand i { color: var(--accent); font-style: normal; }
-.nav { display: flex; gap: 22px; }
-.nav a {
-  font: 500 13px/1 var(--display); letter-spacing: .04em; text-decoration: none; color: var(--dim);
-  padding: 4px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
-}
-.nav a:hover, .nav a.on { color: var(--ink); border-bottom-color: var(--accent); }
-#progress { height: 2px; background: var(--accent); width: 0; transition: width .1s linear; }
-@media (max-width: 680px) { .nav { display: none; } }
-
-/* ── hero ────────────────────────────────────────────────────────────── */
-.hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
-#grid-bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45; }
-.hero .shell { position: relative; z-index: 1; padding-block: clamp(44px, 8vw, 92px) clamp(32px, 5vw, 56px); }
-.kicker {
-  font: 700 11.5px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
-  display: flex; align-items: center; gap: 10px; margin-bottom: 26px;
-}
-.kicker::after { content: ""; height: 1px; background: var(--line); flex: 1; }
-h1 {
-  font: 900 clamp(44px, 11vw, 132px)/.86 var(--display); letter-spacing: -.045em;
-  text-transform: uppercase; margin: 0; text-wrap: balance;
-}
-h1 span { color: var(--accent); }
-.hero-foot {
-  display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px 40px; margin-top: clamp(28px, 4vw, 44px);
-  align-items: end;
-}
-.hero-foot p { margin: 0; font-size: clamp(16px, 1.5vw, 19px); color: var(--ink); max-width: 46ch; }
-.hero-foot p b { font-weight: 600; }
-.where { font: 400 13.5px/1.7 var(--mono); color: var(--dim); }
-.where b { color: var(--ink); font-weight: 400; }
-.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.btn {
-  font: 600 13px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
-  padding: 13px 18px; border: 1px solid var(--line); color: var(--ink); background: transparent;
-  display: inline-flex; align-items: center; gap: 9px; transition: background .22s, color .22s, border-color .22s;
-}
-.btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: #ff4a43; border-color: #ff4a43; color: #fff; }
-@media (max-width: 760px) { .hero-foot { grid-template-columns: 1fr; } }
-
-/* ── stat strip ──────────────────────────────────────────────────────── */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
-.stat { padding: 26px var(--gutter); border-right: 1px solid var(--line); }
-.stat:last-child { border-right: 0; }
-.stat .v {
-  font: 900 clamp(30px, 4.2vw, 52px)/1 var(--display); letter-spacing: -.035em;
-  font-variant-numeric: tabular-nums;
-}
-.stat .v em { font-style: normal; color: var(--accent); }
-.stat .k {
-  font: 400 11.5px/1.45 var(--mono); letter-spacing: .09em; text-transform: uppercase;
-  color: var(--dim); margin-top: 10px; max-width: 24ch;
-}
-.stats-wrap { max-width: var(--maxw); margin: 0 auto; }
-@media (max-width: 860px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .stat:nth-child(2) { border-right: 0; }
-  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-}
-
-/* ── section frame ───────────────────────────────────────────────────── */
-section.band { border-bottom: 1px solid var(--line); }
-.sechead {
-  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
-  padding-block: clamp(40px, 6vw, 68px) 26px;
-}
-.sechead .num { font: 700 11.5px/1 var(--mono); color: var(--accent); letter-spacing: .14em; }
-.sechead h2 {
-  font: 900 clamp(26px, 4.6vw, 46px)/1 var(--display); letter-spacing: -.035em;
-  text-transform: uppercase; margin: 0;
-}
-.sechead .lede { color: var(--dim); font-size: 15.5px; max-width: 48ch; flex: 1 1 320px; min-width: 0; }
-
-/* ── work ────────────────────────────────────────────── */
-/* one hairline grid: cards sit on the line colour, so every edge is a rule */
-.works {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
-  background: var(--line); border: 1px solid var(--line);
-  margin-bottom: clamp(40px, 5vw, 64px);
-}
-.project {
-  background: var(--bg); text-decoration: none; display: flex; flex-direction: column;
-  position: relative; transition: background .3s ease;
-}
-.project:hover, .project:focus-visible { background: var(--panel); }
-.project.feat { grid-column: 1 / -1; display: grid; grid-template-columns: 1.08fr .92fr; }
-.shot {
-  position: relative; overflow: hidden; background: #0f0f11; aspect-ratio: 16 / 9;
-  border-bottom: 1px solid var(--line);
-}
-.project.feat .shot { border-bottom: 0; border-right: 1px solid var(--line); aspect-ratio: auto; min-height: 340px; }
-.shot img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  filter: saturate(.9) brightness(.94);
-  transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .5s ease;
-}
-.project:hover .shot img, .project:focus-visible .shot img { transform: scale(1.045); filter: saturate(1.04) brightness(1); }
-/* a thin red rule that draws itself across the image on hover */
-.shot::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent);
-  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.65,0,.35,1);
-}
-.project:hover .shot::after, .project:focus-visible .shot::after { transform: scaleX(1); }
-.shot.none {
-  display: grid; place-items: center; text-align: center; padding: 26px;
-  background-image: repeating-linear-gradient(135deg, #141417 0 10px, #0f0f11 10px 20px);
-}
-.shot.none span { font: 400 11.5px/1.7 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
-
-/* ── carousel: several screenshots per card, swipe or arrows ──────────── */
-.car .track {
-  display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain;
-}
-.car .track::-webkit-scrollbar { display: none; }
-.car .track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
-/* the hover zoom fights a scrolling track, so carousels opt out of it */
-.project:hover .car .track img, .project:focus-within .car .track img { transform: none; }
-.cbtn {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
-  width: 34px; height: 34px; display: grid; place-items: center; padding: 0;
-  background: rgba(12,12,13,.66); border: 1px solid rgba(242,240,236,.18); color: var(--ink);
-  font: 400 17px/1 var(--mono); cursor: pointer; opacity: 0;
-  transition: opacity .25s ease, background .25s ease, border-color .25s ease;
-}
-.car:hover .cbtn, .cbtn:focus-visible { opacity: 1; }
-.cbtn:hover { background: var(--accent); border-color: var(--accent); }
-.cbtn[disabled] { opacity: 0 !important; pointer-events: none; }
-.cbtn.prev { left: 10px; } .cbtn.next { right: 10px; }
-.car .count {
-  position: absolute; top: 10px; right: 10px; z-index: 2;
-  font: 400 10.5px/1 var(--mono); letter-spacing: .12em; color: var(--dim);
-  background: rgba(12,12,13,.66); border: 1px solid var(--line); padding: 5px 7px;
-}
-.dots { position: absolute; left: 0; right: 0; bottom: 11px; z-index: 2; display: flex; justify-content: center; gap: 6px; }
-.dots button {
-  width: 20px; height: 3px; padding: 0; border: 0; cursor: pointer;
-  background: rgba(242,240,236,.3); transition: background .25s ease;
-}
-.dots button.on { background: var(--accent); }
-.dots button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
-@media (hover: none) { .cbtn { display: none; } }
-
-/* the title carries the outbound link, so the card itself is not one big anchor */
-.plink { color: inherit; text-decoration: none; }
-.plink:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.pbody { padding: 22px clamp(18px, 2vw, 26px) 26px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-.project.feat .pbody { justify-content: center; padding-block: clamp(24px, 3vw, 40px); }
-.pbody .top { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
-.project .idx { font: 700 12px/1.6 var(--mono); color: var(--accent); }
-.project h3 { font: 600 clamp(19px, 2.2vw, 28px)/1.15 var(--display); letter-spacing: -.02em; margin: 0; }
-.project .role { font: 400 12.5px/1.5 var(--mono); color: var(--dim); }
-.project .desc { font-size: 15px; color: var(--dim); margin: 4px 0 0; max-width: 56ch; }
-.project.feat .desc { font-size: 16px; }
-.project .desc b { color: var(--ink); font-weight: 600; }
-.project .meta { font: 400 11.5px/1.6 var(--mono); color: var(--dim); white-space: nowrap; }
-.project .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.project .tags span {
-  font: 400 11px/1 var(--mono); border: 1px solid var(--line); padding: 6px 8px; color: var(--dim);
-  transition: border-color .3s, color .3s;
-}
-.project:hover .tags span { border-color: #3a3a3f; color: var(--ink); }
-.project .arrow { color: var(--accent); opacity: 0; transition: opacity .3s, transform .3s; transform: translateX(-6px); display: inline-block; }
-.project:hover .arrow, .project:focus-visible .arrow { opacity: 1; transform: translateX(0); }
-@media (max-width: 900px) {
-  .works { grid-template-columns: 1fr; }
-  .project.feat { grid-template-columns: 1fr; }
-  .project.feat .shot { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 9; min-height: 0; }
-}
-
-/* ── case study ──────────────────────────────────────────────────────── */
-.case { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-block: 8px clamp(44px, 6vw, 72px); }
-.case .copy p { color: var(--dim); font-size: 16px; max-width: 46ch; }
-.case .copy p b { color: var(--ink); font-weight: 600; }
-.case .copy .quote {
-  border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; margin: 24px 0;
-  font: 400 15.5px/1.6 var(--mono); color: var(--ink);
-}
-.chart { border: 1px solid var(--line); background: var(--panel); padding: 22px 22px 18px; align-self: start; }
-.chart h4 { font: 700 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 0 0 22px; }
-.bars { display: grid; gap: 16px; }
-.barrow { display: grid; grid-template-columns: 92px 1fr 46px; gap: 12px; align-items: center; }
-.barrow .lbl { font: 400 12px/1.3 var(--mono); color: var(--dim); }
-.track { height: 26px; background: #1a1a1d; position: relative; overflow: hidden; }
-.fill { position: absolute; inset: 0 auto 0 0; width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
-.fill.correct { background: var(--signal); }
-.fill.partial { background: #c9a227; }
-.fill.wrong   { background: var(--accent); }
-.barrow .val { font: 700 14px/1 var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
-.chart .legend { margin-top: 18px; font: 400 11.5px/1.6 var(--mono); color: var(--dim); display: flex; gap: 16px; flex-wrap: wrap; }
-.chart .legend i { width: 9px; height: 9px; display: inline-block; margin-right: 6px; }
-@media (max-width: 860px) { .case { grid-template-columns: 1fr; gap: 28px; } }
-
-/* ── career ──────────────────────────────────────────────────────────── */
-.job {
-  display: grid; grid-template-columns: 180px 1fr 150px; gap: 8px 26px;
-  padding: 22px 0; border-top: 1px solid var(--line);
-}
-.job .co { font: 600 16px/1.3 var(--display); }
-.job .co small { display: block; font: 400 12px/1.5 var(--mono); color: var(--dim); margin-top: 5px; }
-.job .what { font-size: 15.5px; color: var(--dim); max-width: 58ch; }
-.job .what b { color: var(--ink); font-weight: 600; }
-.job .when { font: 400 12.5px/1.6 var(--mono); color: var(--dim); text-align: right; white-space: nowrap; }
-.job.now .co::after {
-  content: "NOW"; display: inline-block; margin-left: 9px; vertical-align: 2px;
-  font: 700 9.5px/1 var(--mono); letter-spacing: .1em; color: var(--bg); background: var(--signal); padding: 4px 5px;
-}
-@media (max-width: 900px) {
-  .job { grid-template-columns: 1fr; }
-  .job .when { text-align: left; }
-}
-
-/* ── skills ──────────────────────────────────────────── */
-.skills {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-  background: var(--line); border: 1px solid var(--line);
-  margin-bottom: 18px;
-}
-.skills .col { background: var(--bg); padding: 22px clamp(16px, 1.8vw, 24px) 24px; transition: background .3s; }
-.skills .col:hover { background: var(--panel); }
-.skills h4 {
-  font: 700 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
-  margin: 0 0 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
-}
-.skills h4 em { font-style: normal; color: var(--dim); font-weight: 400; }
-.skills .col > p { font-size: 13.5px; color: var(--dim); margin: 0 0 16px; }
-.skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
-.skills li {
-  font: 400 13px/1 var(--mono); border: 1px solid var(--line); padding: 8px 10px; color: var(--dim);
-  transition: border-color .25s, color .25s, background .25s;
-}
-.skills li.core { color: var(--ink); border-color: #3a3a3f; background: #16161a; }
-.skills li:hover { border-color: var(--accent); color: var(--ink); }
-.skills-key { font: 400 12px/1.6 var(--mono); color: var(--dim); padding-bottom: clamp(40px,5vw,64px); display: flex; gap: 18px; flex-wrap: wrap; }
-.skills-key b { color: var(--ink); font-weight: 400; border: 1px solid #3a3a3f; background: #16161a; padding: 3px 7px; }
-@media (max-width: 1180px) { .skills { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 920px) { .skills { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 680px) { .skills { grid-template-columns: 1fr; } }
-
-/* ── education ───────────────────────────────────────────────────────── */
-.edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 44px; padding-bottom: clamp(40px,5vw,64px); }
-.edu .row { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); align-items: baseline; }
-.edu .row .t { font-size: 15.5px; }
-.edu .row .t small { display: block; color: var(--dim); font: 400 12.5px/1.5 var(--mono); margin-top: 4px; }
-.edu .row .y { font: 400 12.5px/1 var(--mono); color: var(--dim); white-space: nowrap; }
-@media (max-width: 820px) { .edu { grid-template-columns: 1fr; } }
-
-/* ── contact ─────────────────────────────────────────────────────────── */
-.contact { padding-block: clamp(48px, 7vw, 88px); }
-.contact h2 {
-  font: 900 clamp(32px, 7vw, 76px)/.95 var(--display); letter-spacing: -.04em; text-transform: uppercase;
-  margin: 0 0 22px; text-wrap: balance;
-}
-.contact h2 span { color: var(--accent); }
-.contact p { color: var(--dim); max-width: 48ch; font-size: 16.5px; }
-footer.foot {
-  border-top: 1px solid var(--line); padding-block: 22px 34px;
-  display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: space-between;
-  font: 400 12px/1.6 var(--mono); color: var(--dim);
-}
-footer.foot a { text-decoration: none; border-bottom: 1px solid var(--line); }
-footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
-
-/* ── reveal (starts visible; JS arms it only when it can animate) ────── */
-.armed .rv { opacity: 0; transform: translateY(16px); }
-.armed .rv.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .armed .rv { opacity: 1; transform: none; }
-  * { animation: none !important; transition: none !important; }
-}
-</style>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -411,8 +92,9 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
       <div class="sechead">
         <span class="num">01</span>
         <h2>Selected work</h2>
-        <span class="lede">Five projects, three of them public. Each one shipped end to end: the
-          data model, the interface, and the decision it supports.</span>
+        <span class="lede">Five projects, each shipped end to end: the data model, the interface,
+          and the decision it supports. <b>Open any case study</b> for the problem, what I built and
+          what came out of it.</span>
       </div>
 
       <div class="works">
@@ -429,7 +111,7 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
           </div>
           <div class="pbody rv">
             <div class="top"><span class="idx">01</span><span class="meta">2026 &middot; Public repo</span></div>
-            <h3><a class="plink" href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">Olist &times; Databricks Genie <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
+            <h3><a class="plink" href="work/olist-genie.html">Olist &times; Databricks Genie <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">Data governance &middot; Unity Catalog &middot; text-to-SQL</div>
             <p class="desc">Does documentation make an AI more accurate? I built two Databricks Genie
               spaces over the same Brazilian e-commerce data &mdash; one on the raw schema, one on a
@@ -438,6 +120,10 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
               correct answers</b>, with the right SQL answer written before the test so the score
               could not move.</p>
             <div class="tags"><span>Databricks</span><span>Unity Catalog</span><span>Python</span><span>SQL</span><span>Metadata-as-code</span></div>
+            <div class="plinks">
+              <a href="work/olist-genie.html">Case study</a>
+              <a href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
           </div>
         </div>
 
@@ -455,7 +141,7 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
           </div>
           <div class="pbody rv">
             <div class="top"><span class="idx">02</span><span class="meta">Live &middot; App Store &amp; Google Play</span></div>
-            <h3><a class="plink" href="https://play.google.com/store/apps/details?id=com.leonardo.rpgym" target="_blank" rel="noopener">RPGym <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
+            <h3><a class="plink" href="work/rpgym.html">RPGym <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">Shipped mobile product &middot; React Native &amp; Expo &middot; iOS + Android</div>
             <p class="desc"><b>A finished product with people training on it every day</b>, not a
               portfolio demo. XP comes from GPS-verified presence at a real gym rather than from
@@ -466,6 +152,12 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
               model, the in-game economy and the pixel-art pipeline, and shipped both stores myself.
               <b>1,370 commits</b>, nights and weekends.</p>
             <div class="tags"><span>TypeScript</span><span>React Native</span><span>Expo</span><span>Supabase</span><span>Postgres</span><span>In-app purchases</span><span>Health Connect</span></div>
+            <div class="plinks">
+              <a href="work/rpgym.html">Case study</a>
+              <a href="https://rpgym-pearl.vercel.app/" target="_blank" rel="noopener">Website &#8599;</a>
+              <a href="https://play.google.com/store/apps/details?id=com.leonardo.rpgym" target="_blank" rel="noopener">Google Play &#8599;</a>
+              <a href="https://apps.apple.com/app/id6764206244" target="_blank" rel="noopener">App Store &#8599;</a>
+            </div>
           </div>
         </div>
 
@@ -483,13 +175,17 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
           </div>
           <div class="pbody rv">
             <div class="top"><span class="idx">03</span><span class="meta">2025 &middot; Public repo</span></div>
-            <h3><a class="plink" href="https://github.com/lmoraes9/powerbi-gemini-portfolio" target="_blank" rel="noopener">Power BI &times; Gemini <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
+            <h3><a class="plink" href="work/powerbi-gemini.html">Power BI &times; Gemini <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">BI dashboard with an LLM insight layer</div>
             <p class="desc">A four-page marketing dashboard where <b>the written narrative comes from
               an LLM reading the same numbers on screen</b>. Python builds and enriches the dataset,
               VADER scores sentiment locally, and Gemini turns the aggregates into ranked insights and
               prioritised tasks.</p>
             <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span><span>Gemini API</span></div>
+            <div class="plinks">
+              <a href="work/powerbi-gemini.html">Case study</a>
+              <a href="https://github.com/lmoraes9/powerbi-gemini-portfolio" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
           </div>
         </div>
 
@@ -506,7 +202,7 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
           </div>
           <div class="pbody rv">
             <div class="top"><span class="idx">04</span><span class="meta">2026 &middot; Public repo</span></div>
-            <h3><a class="plink" href="https://github.com/lmoraes9/japan" target="_blank" rel="noopener">Japan PWA <span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
+            <h3><a class="plink" href="work/japan.html">Japan PWA <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">Offline-first travel app &middot; Next.js &middot; Three.js</div>
             <p class="desc">A sixteen-day itinerary turned into an installable app that <b>works with
               no signal</b> &mdash; the real constraint on the ground. A home screen that knows which day
@@ -514,6 +210,10 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
               single trip code, and <b>sixteen landmarks modelled as navigable 3D maps</b> built in
               Three.js, so you can see where you are going before you get there.</p>
             <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Three.js</span><span>PWA</span><span>Google Maps</span><span>Redis</span></div>
+            <div class="plinks">
+              <a href="work/japan.html">Case study</a>
+              <a href="https://github.com/lmoraes9/japan" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
           </div>
         </div>
 
@@ -521,61 +221,18 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
           <div class="shot none rv"><span>Client work<br>no public preview</span></div>
           <div class="pbody rv">
             <div class="top"><span class="idx">05</span><span class="meta">2026 &middot; Private</span></div>
-            <h3>Vero &mdash; Metrics &amp; BI</h3>
+            <h3><a class="plink" href="work/vero.html">Vero &mdash; Metrics &amp; BI <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">Internal BI platform &middot; freelance</div>
             <p class="desc">One access-controlled dashboard consolidating indicators from several
               systems for a retail team, replacing a spreadsheet routine. Built <b>data model first,
               interface second</b>, so every number has one definition.</p>
             <div class="tags"><span>BigQuery</span><span>Prisma</span><span>Next.js</span><span>MariaDB</span></div>
+            <div class="plinks">
+              <a href="work/vero.html">Case study</a>
+            </div>
           </div>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────────────────────── case -->
-  <section class="band">
-    <div class="shell">
-      <div class="sechead">
-        <span class="num">02</span>
-        <h2>Proof, not claims</h2>
-        <span class="lede">The Genie project measured properly, because a portfolio claim without a
-          baseline is just an opinion.</span>
-      </div>
-      <div class="case">
-        <div class="copy rv">
-          <p>Asked for the average order value over a raw schema, Databricks Genie answered
-            <b>R$ 159.86</b> with complete confidence. The correct figure was <b>R$ 137.04</b>. It had
-            used the payments table instead of merchandise price — a reasonable guess, since not one
-            of the 52 columns carried a single line of description.</p>
-          <p class="quote">The error was not in the model, and not in the SQL.<br>
-            It was in a business definition nobody had written down.</p>
-          <p>So I wrote them down: an automated audit surfaced <b>105 findings</b>, a glossary settled
-            what revenue means, and a documented gold layer shipped with <b>64 of 64 columns</b>
-            described, synonyms included, keys declared only where the data supported them.</p>
-        </div>
-        <div class="chart rv">
-          <h4>10 business questions · before and after</h4>
-          <div class="bars" id="bars">
-            <div class="barrow"><span class="lbl">Correct</span>
-              <span class="track"><span class="fill correct" data-w="40"></span></span><span class="val">4</span></div>
-            <div class="barrow"><span class="lbl">Partial</span>
-              <span class="track"><span class="fill partial" data-w="40"></span></span><span class="val">4</span></div>
-            <div class="barrow"><span class="lbl">Wrong</span>
-              <span class="track"><span class="fill wrong" data-w="10"></span></span><span class="val">1</span></div>
-            <div class="barrow" style="margin-top:6px"><span class="lbl" style="color:var(--ink)">Correct</span>
-              <span class="track"><span class="fill correct" data-w="90"></span></span><span class="val">9</span></div>
-            <div class="barrow"><span class="lbl" style="color:var(--ink)">Partial</span>
-              <span class="track"><span class="fill partial" data-w="10"></span></span><span class="val">1</span></div>
-            <div class="barrow"><span class="lbl" style="color:var(--ink)">Wrong</span>
-              <span class="track"><span class="fill wrong" data-w="0"></span></span><span class="val">0</span></div>
-          </div>
-          <div class="legend">
-            <span>Top three: raw schema</span>
-            <span>Bottom three: governed layer</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -584,7 +241,7 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
   <section class="band" id="skills">
     <div class="shell">
       <div class="sechead">
-        <span class="num">03</span>
+        <span class="num">02</span>
         <h2>Skills &amp; tools</h2>
         <span class="lede">Everything I actually use, grouped by what it is for — not a logo wall
           of things I touched once.</span>
@@ -642,7 +299,7 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
   <section class="band" id="career">
     <div class="shell">
       <div class="sechead">
-        <span class="num">04</span>
+        <span class="num">03</span>
         <h2>Career</h2>
         <span class="lede">Fifteen years in industry, the last nine in data and BI — from planning
           vehicle programmes at Ford to governing logistics data in the United States.</span>
@@ -709,7 +366,7 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
   <section class="band">
     <div class="shell">
       <div class="sechead">
-        <span class="num">05</span>
+        <span class="num">04</span>
         <h2>Education &amp; certification</h2>
       </div>
       <div class="edu">
@@ -750,167 +407,6 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
 
 </main>
 
-<script>
-(function () {
-  "use strict";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById("yr").textContent = new Date().getFullYear();
-
-  /* reveal on scroll — armed only when we can actually animate, so the page
-     is complete for a reader with no JS or with reduced motion */
-  if (!reduce && "IntersectionObserver" in window) {
-    document.body.classList.add("armed");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: .15, rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".rv").forEach(function (el, i) {
-      el.style.transitionDelay = (Math.min(i % 6, 5) * 55) + "ms";
-      io.observe(el);
-    });
-  }
-
-  /* carousels: native scroll-snap does the swiping, JS only adds arrows,
-     dots and the counter, so the images are all reachable without scripting */
-  document.querySelectorAll("[data-car]").forEach(function (car) {
-    var track = car.querySelector(".track");
-    var imgs  = track.children, n = imgs.length;
-    if (n < 2) return;
-    var dots = car.querySelector(".dots");
-    var prev = car.querySelector(".prev"), next = car.querySelector(".next");
-    var count = document.createElement("span");
-    count.className = "count"; car.appendChild(count);
-    for (var i = 0; i < n; i++) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("aria-label", "Screenshot " + (i + 1) + " of " + n);
-      b.dataset.i = i;
-      dots.appendChild(b);
-    }
-    /* `cur` is the intended slide, not the measured one: a smooth scroll is still
-       in flight when an impatient second click arrives, and reading scrollLeft
-       there would land on the slide we just left */
-    var cur = 0;
-    function paint() {
-      for (var k = 0; k < n; k++) dots.children[k].classList.toggle("on", k === cur);
-      prev.disabled = cur <= 0; next.disabled = cur >= n - 1;
-      count.textContent = (cur + 1) + " / " + n;
-    }
-    function sync() {
-      cur = Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
-      paint();
-    }
-    function go(i) {
-      cur = Math.min(n - 1, Math.max(0, i));
-      paint();
-      track.scrollTo({ left: cur * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
-    }
-    prev.addEventListener("click", function () { go(cur - 1); });
-    next.addEventListener("click", function () { go(cur + 1); });
-    dots.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (b) go(+b.dataset.i);
-    });
-    var t; track.addEventListener("scroll", function () {
-      clearTimeout(t); t = setTimeout(sync, 70);
-    }, { passive: true });
-    addEventListener("resize", sync);
-    sync();
-  });
-
-  /* scroll progress + nav highlight */
-  var bar = document.getElementById("progress");
-  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
-  var targets = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
-  function onScroll() {
-    var h = document.documentElement;
-    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-    bar.style.width = (p * 100).toFixed(2) + "%";
-    var y = h.scrollTop + 140, active = -1;
-    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) active = i; });
-    links.forEach(function (a, i) { a.classList.toggle("on", i === active); });
-  }
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  /* counters */
-  function runCounters(scope) {
-    scope.querySelectorAll("[data-count]").forEach(function (el) {
-      var to = parseInt(el.dataset.count, 10);
-      var from = parseInt(el.dataset.from || "0", 10);
-      if (reduce) { el.textContent = to.toLocaleString("en-US"); return; }
-      var t0 = performance.now(), dur = 1400;
-      requestAnimationFrame(function step(now) {
-        var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(from + (to - from) * e).toLocaleString("en-US");
-        if (p < 1) requestAnimationFrame(step);
-      });
-    });
-  }
-  var statsEl = document.querySelector(".stats");
-  if ("IntersectionObserver" in window) {
-    var so = new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { runCounters(statsEl); so.disconnect(); }
-    }, { threshold: .3 });
-    so.observe(statsEl);
-  } else { runCounters(statsEl); }
-
-  /* chart bars fill when seen */
-  var barsEl = document.getElementById("bars");
-  function fillBars() {
-    barsEl.querySelectorAll(".fill").forEach(function (f, i) {
-      setTimeout(function () { f.style.width = f.dataset.w + "%"; }, reduce ? 0 : i * 110);
-    });
-  }
-  if ("IntersectionObserver" in window) {
-    var bo = new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { fillBars(); bo.disconnect(); }
-    }, { threshold: .35 });
-    bo.observe(barsEl);
-  } else { fillBars(); }
-
-  /* hero background: a quiet bar-grid, the way a query result looks before
-     anyone formats it */
-  var cv = document.getElementById("grid-bg");
-  if (cv && cv.getContext) {
-    var ctx = cv.getContext("2d"), W = 0, H = 0, tick = 0, seeds = [];
-    function size() {
-      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
-      cv.width = Math.max(1, W * d); cv.height = Math.max(1, H * d);
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      var n = Math.max(18, Math.round(W / 26));
-      seeds = []; for (var i = 0; i < n; i++) seeds.push(Math.random());
-    }
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(242,240,236,.045)"; ctx.lineWidth = 1;
-      for (var x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
-      for (var y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
-      var bw = W / seeds.length;
-      for (var i = 0; i < seeds.length; i++) {
-        var v = seeds[i] * .5 + .14 * Math.sin(tick / 55 + i / 3.1) + .16;
-        var h = Math.max(3, v * H * .5);
-        ctx.fillStyle = (i % 9 === 4) ? "rgba(228,50,43,.16)" : "rgba(242,240,236,.05)";
-        ctx.fillRect(i * bw + 2, H - h, Math.max(2, bw - 4), h);
-      }
-      tick++;
-    }
-    size(); draw();
-    addEventListener("resize", function () { size(); draw(); });
-    if (!reduce) {
-      /* 24fps is plenty for a background texture, and pausing it off-screen or in a
-         hidden tab keeps the page from burning a core for decoration */
-      var visible = true, last = 0, frame = 1000 / 24;
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
-      }
-      (function loop(now) {
-        if (visible && !document.hidden && now - last >= frame) { last = now; draw(); }
-        requestAnimationFrame(loop);
-      })(0);
-    }
-  }
-})();
-</script>
+<script src="site.js?v=2" defer></script>
 </body>
 </html>

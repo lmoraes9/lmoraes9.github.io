@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist &times; Databricks Genie — Leonardo Moraes</title>
+<meta name="description" content="A controlled experiment measuring how much metadata governance changes the accuracy of Databricks Genie: from 4 to 9 correct answers out of 10.">
+<meta name="author" content="Leonardo Moraes">
+<meta property="og:title" content="Olist &times; Databricks Genie — Leonardo Moraes">
+<meta property="og:description" content="A controlled experiment measuring how much metadata governance changes the accuracy of Databricks Genie: from 4 to 9 correct answers out of 10.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lmoraes9.github.io/work/olist-genie.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0d'/%3E%3Crect x='4' y='18' width='4' height='10' fill='%23e4322b'/%3E%3Crect x='11' y='12' width='4' height='16' fill='%23f2f0ec'/%3E%3Crect x='18' y='15' width='4' height='13' fill='%23f2f0ec'/%3E%3Crect x='25' y='6' width='4' height='22' fill='%23e4322b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <a class="brand" href="../index.html">Leonardo Moraes<i>.</i></a>
+    <nav class="nav">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#career">Career</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</div>
+
+<main id="top">
+
+  <header class="band casehead">
+    <div class="shell">
+      <a class="back" href="../index.html#work">&#8592; All work</a>
+      <span class="num">01</span>
+      <h1>Olist &times; Databricks Genie</h1>
+      <div class="role">Data governance &middot; Unity Catalog &middot; text-to-SQL &middot; 2026</div>
+      <div class="linkrow"><a class="btn primary" href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
+      <p class="lede">Does documentation actually make an AI more accurate, or does it just feel tidy? I built two Databricks Genie spaces over the same Brazilian e-commerce data &mdash; one on the raw schema, one on a governed layer &mdash; asked both the same ten business questions, and scored them against SQL answers written <b>before</b> the test. <b>Correct answers went from 4 to 9 out of 10.</b></p>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="shell">
+      <div class="shot car bigshot rv" data-car>
+            <div class="track">
+              <img src="../img/genie.webp" alt="Databricks Genie answering a business question over the governed gold layer, with the generated SQL visible" width="1600" height="900">
+              <img src="../img/lineage.webp" alt="Unity Catalog lineage graph for the governed gold layer" width="1600" height="900" loading="lazy">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
+          </div>
+      <div class="facts rv">
+        <div class="f"><span class="n">4 <em>&#8594;</em> 9</span><span class="k">correct of 10</span></div>
+        <div class="f"><span class="n">105</span><span class="k">audit findings</span></div>
+        <div class="f"><span class="n">64/64</span><span class="k">columns documented</span></div>
+        <div class="f"><span class="n">99,441</span><span class="k">orders in scope</span></div>
+      </div>
+      <div class="caseblocks rv">
+        <div class="blk">
+          <h3>The problem</h3>
+          <p>Genie always answers. Fluently, with valid SQL, and with no warning of
+            uncertainty. Asked for the average order value over the raw Olist data, it replied
+            <b>R$&nbsp;159.86</b>, with complete confidence.</p>
+          <p>The correct figure is <b>R$&nbsp;137.04</b>. It had used <code>payment_value</code> &mdash;
+            payment transactions, which include instalments and vouchers &mdash; instead of
+            <code>price</code>, the merchandise. It had no way of knowing the difference: not one of
+            the 52 columns in the schema carried a single line of description.</p>
+          <p class="quote">The error was not in the model, and not in the SQL.<br>
+            It was in a business definition nobody had written down.</p>
+        </div>
+        <div class="blk">
+          <h3>Results</h3>
+          <div class="chart">
+            <h4>10 business questions &middot; before and after</h4>
+            <div class="bars" id="bars">
+              <div class="barrow"><span class="lbl">Correct</span>
+                <span class="track"><span class="fill correct" data-w="40"></span></span><span class="val">4</span></div>
+              <div class="barrow"><span class="lbl">Partial</span>
+                <span class="track"><span class="fill partial" data-w="40"></span></span><span class="val">4</span></div>
+              <div class="barrow"><span class="lbl">Wrong</span>
+                <span class="track"><span class="fill wrong" data-w="10"></span></span><span class="val">1</span></div>
+              <div class="barrow" style="margin-top:6px"><span class="lbl" style="color:var(--ink)">Correct</span>
+                <span class="track"><span class="fill correct" data-w="90"></span></span><span class="val">9</span></div>
+              <div class="barrow"><span class="lbl" style="color:var(--ink)">Partial</span>
+                <span class="track"><span class="fill partial" data-w="10"></span></span><span class="val">1</span></div>
+              <div class="barrow"><span class="lbl" style="color:var(--ink)">Wrong</span>
+                <span class="track"><span class="fill wrong" data-w="0"></span></span><span class="val">0</span></div>
+            </div>
+            <div class="legend">
+              <span>Top three: raw schema</span>
+              <span>Bottom three: governed layer</span>
+            </div>
+          </div>
+        </div>
+        <div class="blk wide">
+          <h3>How it was measured</h3>
+          <p>Three decisions hold the experiment together, and without them the
+            number would mean nothing:</p>
+          <ul>
+            <li><b>The defects were preserved on purpose.</b> The bronze layer keeps the
+              <code>lenght</code> typo, the <code>_dataset</code> suffixes and Portuguese values in an
+              English schema. Without a bad &ldquo;before&rdquo;, the &ldquo;after&rdquo; proves nothing.</li>
+            <li><b>Ground truth came first.</b> The correct answers were computed in SQL before Genie
+              was asked anything. Evaluating text-to-SQL without that is guesswork, because every
+              plausible number looks right.</li>
+            <li><b>No example answers a test question.</b> All six SQL examples given to Genie cover
+              adjacent questions that teach the pattern without handing over the answer.</li>
+          </ul>
+        </div>
+        <div class="blk">
+          <h3>What I built</h3>
+          <p>An automated audit over Unity Catalog surfaced <b>105 findings</b> &mdash;
+            undescribed columns, undeclared keys, naming that contradicted itself. A glossary settled
+            what revenue means. Then a documented gold layer shipped with <b>64 of 64 columns</b>
+            described, business synonyms included, and primary and foreign keys declared only where
+            the data actually supported them.</p>
+          <p>Every comment, tag and constraint is <b>metadata as code</b> &mdash; versioned SQL and
+            Python in the repository, not clicks in a UI, so the governed layer can be rebuilt from
+            scratch and reviewed in a pull request.</p>
+        </div>
+        <div class="blk">
+          <h3>The most interesting failure</h3>
+          <p>Question 4 asked for the category with the worst delivery delay. The
+            question is badly formed: Olist's promised dates are conservative, so <b>every category
+            delivers early on average</b>, and a ranking by average delay suggests there is no delay
+            problem at all.</p>
+          <p>Over the raw schema Genie answered it anyway, ranking a category with a handful of
+            orders at the top. Over the governed layer it <b>declined the framing and switched to
+            late-delivery rate</b> &mdash; the measure the glossary defines. That is the behaviour
+            you actually want from an analytics assistant.</p>
+        </div>
+        <div class="blk wide">
+          <h3>Stack</h3>
+          <div class="tags"><span>Databricks Free Edition</span><span>Unity Catalog</span><span>Delta Lake</span><span>Spark SQL</span><span>Python</span><span>Databricks CLI</span><span>Genie</span><span>Metadata-as-code</span></div>
+        </div>
+      </div>
+      <div class="nextnav">
+        <a href="../index.html#work">&#8592; Back to all work</a>
+        <a href="rpgym.html">Next: <b>RPGym</b> &#8594;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="shell contact">
+      <h2>Let's talk about<br><span>your data problem</span></h2>
+      <p>Governance, modeling, dashboards &mdash; or the product that has to sit on top of them.
+        The fastest way to reach me is LinkedIn.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/moraesleo/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/lmoraes9" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="shell">
+      <footer class="foot">
+        <span>&copy; <span id="yr">2026</span> Leonardo Moraes &middot; Charlotte, NC &amp; Santo Andr&eacute;, BR</span>
+        <span>Built by hand with Claude Code &middot; <a href="https://github.com/lmoraes9/lmoraes9.github.io" target="_blank" rel="noopener">source</a></span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+<script src="../site.js?v=2" defer></script>
+</body>
+</html>
