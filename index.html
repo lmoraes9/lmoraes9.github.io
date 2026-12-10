@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -130,6 +130,40 @@
         <div class="project">
           <div class="shot car rv" data-car>
             <div class="track">
+              <img src="img/flights.webp" alt="CLT Flight Delays: a canvas globe showing all 145 routes flown from Charlotte, arcs coloured by on-time rate" loading="lazy" width="1600" height="900">
+              <img src="img/flights-2.webp" alt="CLT Flight Delays: headline figures and Charlotte against the national on-time average over 33 months" loading="lazy" width="1600" height="900">
+              <img src="img/flights-3.webp" alt="CLT Flight Delays: carriers ranked by on-time rate and average delay by departure hour" loading="lazy" width="1600" height="900">
+              <img src="img/flights-4.webp" alt="CLT Flight Delays: how the page is built, and the governance layer behind it" loading="lazy" width="1600" height="900">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
+          </div>
+          <div class="pbody rv">
+            <div class="top"><span class="idx">02</span><span class="meta">Live &middot; rebuilt on a schedule</span></div>
+            <h3><a class="plink" href="work/clt-flight-delays.html">How late is Charlotte? <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
+            <div class="role">Data engineering &middot; DuckDB &amp; dbt &middot; tested and scheduled</div>
+            <p class="desc"><b>A million public flight records, turned into something that maintains
+              itself.</b> The US DOT publishes Charlotte's on-time data as a monthly zip, late and
+              with no notice; a scheduled job checks for a new month every morning, rebuilds the
+              warehouse in DuckDB with dbt, runs <b>41 tests</b>, regenerates the lineage docs and
+              republishes the page &mdash; committing only when the figures actually moved. Three
+              years of data lives in the repo as 11&nbsp;MB of Parquet, so the whole thing rebuilds
+              from a clone. No charting library: the charts are SVG and the globe is a canvas with
+              the projection written by hand. <b>No manual step between the government's zip file
+              and the page.</b></p>
+            <div class="tags"><span>Python</span><span>DuckDB</span><span>dbt</span><span>SQL</span><span>Parquet</span><span>GitHub Actions</span><span>Canvas</span></div>
+            <div class="plinks">
+              <a href="work/clt-flight-delays.html">Case study</a>
+              <a href="https://lmoraes9.github.io/clt-flight-delays/" target="_blank" rel="noopener">Live dashboard &#8599;</a>
+              <a href="https://github.com/lmoraes9/clt-flight-delays" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="shot car rv" data-car>
+            <div class="track">
               <img src="img/rpgym.webp" alt="RPGym: training home, card battle and character sheet" loading="lazy" width="1600" height="900">
               <img src="img/rpgym-2.webp" alt="RPGym: deck builder, a card zoomed mid-duel and the card shop" loading="lazy" width="1600" height="900">
               <img src="img/rpgym-3.webp" alt="RPGym: season campaign map, a victory screen and the inventory" loading="lazy" width="1600" height="900">
@@ -140,7 +174,7 @@
             <div class="dots"></div>
           </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">02</span><span class="meta">Live &middot; App Store &amp; Google Play</span></div>
+            <div class="top"><span class="idx">03</span><span class="meta">Live &middot; App Store &amp; Google Play</span></div>
             <h3><a class="plink" href="work/rpgym.html">RPGym <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">Shipped mobile product &middot; React Native &amp; Expo &middot; iOS + Android</div>
             <p class="desc"><b>A finished product with people training on it every day</b>, not a
@@ -174,7 +208,7 @@
             <div class="dots"></div>
           </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">03</span><span class="meta">2025 &middot; Public repo</span></div>
+            <div class="top"><span class="idx">04</span><span class="meta">2025 &middot; Public repo</span></div>
             <h3><a class="plink" href="work/powerbi-gemini.html">Power BI &times; Gemini <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">BI dashboard with an LLM insight layer</div>
             <p class="desc">A four-page marketing dashboard where <b>the written narrative comes from
@@ -201,7 +235,7 @@
             <div class="dots"></div>
           </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">04</span><span class="meta">2026 &middot; Public repo</span></div>
+            <div class="top"><span class="idx">05</span><span class="meta">2026 &middot; Public repo</span></div>
             <h3><a class="plink" href="work/japan.html">Japan PWA <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">Offline-first travel app &middot; Next.js &middot; Three.js</div>
             <p class="desc">A sixteen-day itinerary turned into an installable app that <b>works with
@@ -220,7 +254,7 @@
         <div class="project">
           <div class="shot none rv"><span>Client work<br>no public preview</span></div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">05</span><span class="meta">2026 &middot; Private</span></div>
+            <div class="top"><span class="idx">06</span><span class="meta">2026 &middot; Private</span></div>
             <h3><a class="plink" href="work/vero.html">Vero &mdash; Metrics &amp; BI <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">Internal BI platform &middot; freelance</div>
             <p class="desc">One access-controlled dashboard consolidating indicators from several
@@ -407,6 +441,6 @@
 
 </main>
 
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>

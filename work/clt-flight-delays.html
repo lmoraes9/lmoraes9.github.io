@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How late is Charlotte? — Leonardo Moraes</title>
+<meta name="description" content="A million US DOT flight records modelled in DuckDB and dbt, tested on every build and republished by a scheduled job — with no manual step between the government's zip file and the page.">
+<meta name="author" content="Leonardo Moraes">
+<meta property="og:title" content="How late is Charlotte? — Leonardo Moraes">
+<meta property="og:description" content="A million US DOT flight records modelled in DuckDB and dbt, tested on every build and republished by a scheduled job — with no manual step between the government's zip file and the page.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lmoraes9.github.io/work/clt-flight-delays.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0d'/%3E%3Crect x='4' y='18' width='4' height='10' fill='%23e4322b'/%3E%3Crect x='11' y='12' width='4' height='16' fill='%23f2f0ec'/%3E%3Crect x='18' y='15' width='4' height='13' fill='%23f2f0ec'/%3E%3Crect x='25' y='6' width='4' height='22' fill='%23e4322b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <a class="brand" href="../index.html">Leonardo Moraes<i>.</i></a>
+    <nav class="nav">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#career">Career</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</div>
+
+<main id="top">
+
+  <header class="band casehead">
+    <div class="shell">
+      <a class="back" href="../index.html#work">&#8592; All work</a>
+      <span class="num">02</span>
+      <h1>How late is Charlotte?</h1>
+      <div class="role">Data engineering &middot; DuckDB &middot; dbt &middot; CI &middot; 2026</div>
+      <div class="linkrow"><a class="btn primary" href="https://lmoraes9.github.io/clt-flight-delays/" target="_blank" rel="noopener">Open the dashboard &#8599;</a><a class="btn" href="https://github.com/lmoraes9/clt-flight-delays" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
+      <p class="lede">Charlotte Douglas is one of the busiest airports in the United States and the data on how late it runs is public — published monthly by the US Department of Transportation as a zip file nobody enjoys opening. I built the thing that opens it: <b>1,094,058 flights</b> over 33 months, modelled in <b>DuckDB and dbt</b>, checked by <b>41 tests on every build</b>, and republished every morning by a job that commits only when the figures actually changed.</p>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="shell">
+      <div class="shot car bigshot rv" data-car>
+            <div class="track">
+              <img src="../img/flights.webp" alt="The dashboard hero: a canvas globe showing all 145 routes flown from Charlotte, each arc coloured by its on-time rate" width="1600" height="900">
+              <img src="../img/flights-2.webp" alt="Headline figures for the latest month, and Charlotte's on-time rate against the national average across 33 months" width="1600" height="900" loading="lazy">
+              <img src="../img/flights-3.webp" alt="Carriers ranked by on-time rate, and average arrival delay by scheduled departure hour" width="1600" height="900" loading="lazy">
+              <img src="../img/flights-4.webp" alt="The pipeline section: how the page is built and why the governance layer is there" width="1600" height="900" loading="lazy">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
+          </div>
+      <div class="facts rv">
+        <div class="f"><span class="n">1.09M</span><span class="k">flights modelled</span></div>
+        <div class="f"><span class="n">41/41</span><span class="k">tests per build</span></div>
+        <div class="f"><span class="n">145</span><span class="k">routes mapped</span></div>
+        <div class="f"><span class="n">0</span><span class="k">manual steps</span></div>
+      </div>
+      <div class="caseblocks rv">
+        <div class="blk">
+          <h3>The problem</h3>
+          <p>Public data is not the same thing as usable data. The DOT publishes one
+            zip a month, about two months after the fact, on no fixed day and with no notice. Every
+            dashboard built on it is either stale or maintained by someone remembering to refresh
+            it.</p>
+          <p>So the question I set out to answer was not &ldquo;how late is Charlotte&rdquo;. It was
+            whether I could build something that answers it <b>without me</b>.</p>
+          <p class="quote">No manual step anywhere between the government's zip file<br>and the
+            page you are looking at.</p>
+        </div>
+        <div class="blk">
+          <h3>What I built</h3>
+          <p>A scheduled job asks the DOT every morning for a month it has not seen.
+            When one appears it downloads the zip, keeps only the rows that touch Charlotte plus a
+            national aggregate for comparison, rebuilds the warehouse with dbt, runs every test,
+            regenerates the lineage docs, rewrites the JSON the page reads, and commits.</p>
+          <p>Three years of flight data lives in the repository as <b>11&nbsp;MB of Parquet</b>, so
+            the whole warehouse rebuilds from a clone. The dashboard loads no charting library:
+            every chart is SVG drawn from the data, and the globe is a canvas with a projection
+            written in nine lines of trigonometry.</p>
+        </div>
+        <div class="blk wide">
+          <h3>What the data says</h3>
+          <ul>
+            <li><b>The hour you fly matters more than the airline.</b> A 06:00 departure and a
+              21:00 departure are not the same product on the same route — delay compounds through
+              the day as aircraft fall behind.</li>
+            <li><b>Late-arriving aircraft is the largest single cause</b>, which is the same point
+              stated from the airline's side: most delay is inherited, not created.</li>
+            <li><b>One carrier is 60% of the airport.</b> American flies 657,140 of the flights in
+              the window, so Charlotte's on-time rate is largely one airline's on-time rate.</li>
+          </ul>
+        </div>
+        <div class="blk wide">
+          <h3>Governance, and why it is here</h3>
+          <p>Every column in the fact table carries a description, and dbt writes
+            those descriptions into the DuckDB catalog as <b>real column comments</b> — not into a
+            document nobody opens. The conventions that decide a number are written down with them:
+            what counts as completed, which denominator each rate uses, that a null cause is not a
+            zero.</p>
+          <p>That is the same argument as my Genie experiment, applied to a pipeline I own end to
+            end rather than a vendor's tool.</p>
+        </div>
+        <div class="blk wide">
+          <h3>What running it in CI taught me</h3>
+          <p>The pipeline passed on my machine and then found three bugs the moment
+            it ran somewhere else.</p>
+          <ul>
+            <li><b>A number moved while the data stood still.</b> One route reported 738 miles
+              locally and 737 in CI, because <code>any_value()</code> picks an arbitrary row per
+              group.</li>
+            <li><b>A table reordered itself between runs.</b> Two carriers tie at 76.9% on time and
+              the sort had no tiebreaker, so parallel aggregation returned them in whichever order
+              it liked.</li>
+            <li><b>My own YAML was invalid and my check said it was fine.</b>
+              <code>yaml.safe_load</code> accepts a duplicate key silently; GitHub's parser does
+              not.</li>
+          </ul>
+          <p>None of these are visible running a pipeline once. They exist because the same code ran
+            twice in different places and the outputs were compared — which is the argument for CI,
+            made by the code itself.</p>
+        </div>
+        <div class="blk wide">
+          <h3>Stack</h3>
+          <div class="tags"><span>Python</span><span>DuckDB</span><span>dbt</span><span>SQL</span><span>Parquet</span><span>GitHub Actions</span><span>Canvas</span><span>SVG</span></div>
+        </div>
+        <div class="blk wide">
+          <h3>Honest about scope</h3>
+          <p>This is one airport and domestic flights only, which is what the DOT
+            publishes. The text-to-SQL benchmark described on the page has not been run against the
+            current build — it needs an API key and runs on demand. The page says so rather than
+            showing a number it cannot back.</p>
+        </div>
+      </div>
+      <div class="nextnav">
+        <a href="../index.html#work">&#8592; Back to all work</a>
+        <a href="rpgym.html">Next: <b>RPGym</b> &#8594;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="shell contact">
+      <h2>Let's talk about<br><span>your data problem</span></h2>
+      <p>Governance, modeling, dashboards &mdash; or the product that has to sit on top of them.
+        The fastest way to reach me is LinkedIn.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/moraesleo/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/lmoraes9" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="shell">
+      <footer class="foot">
+        <span>&copy; <span id="yr">2026</span> Leonardo Moraes &middot; Charlotte, NC &amp; Santo Andr&eacute;, BR</span>
+        <span>Built by hand with Claude Code &middot; <a href="https://github.com/lmoraes9/lmoraes9.github.io" target="_blank" rel="noopener">source</a></span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>
