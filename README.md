@@ -22,4 +22,13 @@ else is in the repository.
 - **Motion:** scroll reveals, counters and chart fills are armed only when the browser can
   animate them, so the page is complete without JavaScript and respects `prefers-reduced-motion`.
   The hero canvas runs at 24fps and pauses when it is off-screen or the tab is hidden.
+- **Marks:** `icons.svg` is a single sprite of `<symbol>` elements, referenced with
+  `<use href="icons.svg#id">` and filled with `currentColor`, so an icon inherits whatever
+  state its row is in and there is one hover rule rather than two. Brand marks come from
+  [Simple Icons](https://simpleicons.org) (CC0 1.0); the trademarks belong to their owners and
+  are used only to identify the technology. Microsoft, Amazon and Tableau marks are not
+  published for reuse, so those entries take a hand-drawn category glyph instead of a
+  lookalike, and past employers other than Ford take a monogram. One map in the generator
+  feeds both the skills grid and the project tags, so a technology cannot appear with two
+  different icons on two pages.
 - **Deploy:** GitHub Pages, from `main` at the repository root. Push to publish.

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -92,7 +92,7 @@
       <div class="sechead">
         <span class="num">01</span>
         <h2>Selected work</h2>
-        <span class="lede">Five projects, each shipped end to end: the data model, the interface,
+        <span class="lede">Six projects, each shipped end to end: the data model, the interface,
           and the decision it supports. <b>Open any case study</b> for the problem, what I built and
           what came out of it.</span>
       </div>
@@ -100,34 +100,6 @@
       <div class="works">
 
         <div class="project feat">
-          <div class="shot car rv" data-car>
-            <div class="track">
-              <img src="img/genie.webp" alt="Databricks Genie answering a business question over the governed gold layer" loading="lazy" width="1600" height="900">
-              <img src="img/lineage.webp" alt="Unity Catalog lineage graph for the governed gold layer" loading="lazy" width="1600" height="900">
-            </div>
-            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
-            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
-            <div class="dots"></div>
-          </div>
-          <div class="pbody rv">
-            <div class="top"><span class="idx">01</span><span class="meta">2026 &middot; Public repo</span></div>
-            <h3><a class="plink" href="work/olist-genie.html">Olist &times; Databricks Genie <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
-            <div class="role">Data governance &middot; Unity Catalog &middot; text-to-SQL</div>
-            <p class="desc">Does documentation make an AI more accurate? I built two Databricks Genie
-              spaces over the same Brazilian e-commerce data &mdash; one on the raw schema, one on a
-              governed layer with a data dictionary, a business glossary and declared keys &mdash; and
-              asked both the same ten business questions. <b>The governed layer more than doubled the
-              correct answers</b>, with the right SQL answer written before the test so the score
-              could not move.</p>
-            <div class="tags"><span>Databricks</span><span>Unity Catalog</span><span>Python</span><span>SQL</span><span>Metadata-as-code</span></div>
-            <div class="plinks">
-              <a href="work/olist-genie.html">Case study</a>
-              <a href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">GitHub &#8599;</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project">
           <div class="shot car rv" data-car>
             <div class="track">
               <img src="img/flights.webp" alt="CLT Flight Delays: a canvas globe showing all 145 routes flown from Charlotte, arcs coloured by on-time rate" loading="lazy" width="1600" height="900">
@@ -140,7 +112,7 @@
             <div class="dots"></div>
           </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">02</span><span class="meta">Live &middot; rebuilt on a schedule</span></div>
+            <div class="top"><span class="idx">01</span><span class="meta">Live &middot; rebuilt on a schedule</span></div>
             <h3><a class="plink" href="work/clt-flight-delays.html">How late is Charlotte? <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
             <div class="role">Data engineering &middot; DuckDB &amp; dbt &middot; tested and scheduled</div>
             <p class="desc"><b>A million public flight records, turned into something that maintains
@@ -152,11 +124,39 @@
               from a clone. No charting library: the charts are SVG and the globe is a canvas with
               the projection written by hand. <b>No manual step between the government's zip file
               and the page.</b></p>
-            <div class="tags"><span>Python</span><span>DuckDB</span><span>dbt</span><span>SQL</span><span>Parquet</span><span>GitHub Actions</span><span>Canvas</span></div>
+            <div class="tags"><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-python"></use></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-duckdb"></use></svg>DuckDB</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dbt"></use></svg>dbt</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg>SQL</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg>Parquet</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-githubactions"></use></svg>GitHub Actions</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-code"></use></svg>Canvas</span></div>
             <div class="plinks">
               <a href="work/clt-flight-delays.html">Case study</a>
               <a href="https://lmoraes9.github.io/clt-flight-delays/" target="_blank" rel="noopener">Live dashboard &#8599;</a>
               <a href="https://github.com/lmoraes9/clt-flight-delays" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="shot car rv" data-car>
+            <div class="track">
+              <img src="img/genie.webp" alt="Databricks Genie answering a business question over the governed gold layer" loading="lazy" width="1600" height="900">
+              <img src="img/lineage.webp" alt="Unity Catalog lineage graph for the governed gold layer" loading="lazy" width="1600" height="900">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
+          </div>
+          <div class="pbody rv">
+            <div class="top"><span class="idx">02</span><span class="meta">2026 &middot; Public repo</span></div>
+            <h3><a class="plink" href="work/olist-genie.html">Olist &times; Databricks Genie <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
+            <div class="role">Data governance &middot; Unity Catalog &middot; text-to-SQL</div>
+            <p class="desc">Does documentation make an AI more accurate? I built two Databricks Genie
+              spaces over the same Brazilian e-commerce data &mdash; one on the raw schema, one on a
+              governed layer with a data dictionary, a business glossary and declared keys &mdash; and
+              asked both the same ten business questions. <b>The governed layer more than doubled the
+              correct answers</b>, with the right SQL answer written before the test so the score
+              could not move.</p>
+            <div class="tags"><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-databricks"></use></svg>Databricks</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-shield"></use></svg>Unity Catalog</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-python"></use></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg>SQL</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-shield"></use></svg>Metadata-as-code</span></div>
+            <div class="plinks">
+              <a href="work/olist-genie.html">Case study</a>
+              <a href="https://github.com/lmoraes9/olist-genie-governance" target="_blank" rel="noopener">GitHub &#8599;</a>
             </div>
           </div>
         </div>
@@ -185,7 +185,7 @@
               reconciles when signal returns; full Portuguese/English parity. I designed the data
               model, the in-game economy and the pixel-art pipeline, and shipped both stores myself.
               <b>1,370 commits</b>, nights and weekends.</p>
-            <div class="tags"><span>TypeScript</span><span>React Native</span><span>Expo</span><span>Supabase</span><span>Postgres</span><span>In-app purchases</span><span>Health Connect</span></div>
+            <div class="tags"><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-typescript"></use></svg>TypeScript</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-react"></use></svg>React Native</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-expo"></use></svg>Expo</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-supabase"></use></svg>Supabase</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-postgresql"></use></svg>Postgres</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-badge"></use></svg>In-app purchases</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-check"></use></svg>Health Connect</span></div>
             <div class="plinks">
               <a href="work/rpgym.html">Case study</a>
               <a href="https://rpgym-pearl.vercel.app/" target="_blank" rel="noopener">Website &#8599;</a>
@@ -215,7 +215,7 @@
               an LLM reading the same numbers on screen</b>. Python builds and enriches the dataset,
               VADER scores sentiment locally, and Gemini turns the aggregates into ranked insights and
               prioritised tasks.</p>
-            <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span><span>Gemini API</span></div>
+            <div class="tags"><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-chart"></use></svg>Power BI</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-chart"></use></svg>DAX</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-flow"></use></svg>Power Query</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-python"></use></svg>Python</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-googlegemini"></use></svg>Gemini API</span></div>
             <div class="plinks">
               <a href="work/powerbi-gemini.html">Case study</a>
               <a href="https://github.com/lmoraes9/powerbi-gemini-portfolio" target="_blank" rel="noopener">GitHub &#8599;</a>
@@ -243,7 +243,7 @@
               and hour it is, spending tracked in yen and real, two phones kept in sync through a
               single trip code, and <b>sixteen landmarks modelled as navigable 3D maps</b> built in
               Three.js, so you can see where you are going before you get there.</p>
-            <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Three.js</span><span>PWA</span><span>Google Maps</span><span>Redis</span></div>
+            <div class="tags"><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nextdotjs"></use></svg>Next.js</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-typescript"></use></svg>TypeScript</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-code"></use></svg>Three.js</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-globe"></use></svg>PWA</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-globe"></use></svg>Google Maps</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg>Redis</span></div>
             <div class="plinks">
               <a href="work/japan.html">Case study</a>
               <a href="https://github.com/lmoraes9/japan" target="_blank" rel="noopener">GitHub &#8599;</a>
@@ -260,7 +260,7 @@
             <p class="desc">One access-controlled dashboard consolidating indicators from several
               systems for a retail team, replacing a spreadsheet routine. Built <b>data model first,
               interface second</b>, so every number has one definition.</p>
-            <div class="tags"><span>BigQuery</span><span>Prisma</span><span>Next.js</span><span>MariaDB</span></div>
+            <div class="tags"><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-googlebigquery"></use></svg>BigQuery</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-prisma"></use></svg>Prisma</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nextdotjs"></use></svg>Next.js</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-mariadb"></use></svg>MariaDB</span></div>
             <div class="plinks">
               <a href="work/vero.html">Case study</a>
             </div>
@@ -277,49 +277,49 @@
       <div class="sechead">
         <span class="num">02</span>
         <h2>Skills &amp; tools</h2>
-        <span class="lede">Everything I actually use, grouped by what it is for — not a logo wall
-          of things I touched once.</span>
+        <span class="lede">Everything I actually use, grouped by what it is for. The marks are there to scan
+          by, not to pad the list — nothing here is a tool I touched once.</span>
       </div>
       <div class="skills">
         <div class="col">
           <h4>Languages &amp; querying <em>10</em></h4>
           <p>Querying, analysis and the code around it.</p>
-          <ul class="rv"><li class="core">SQL</li><li class="core">T-SQL</li><li class="core">PL/SQL</li><li class="core">Python</li><li class="core">TypeScript</li><li class="core">JavaScript</li><li class="core">DAX</li><li class="core">M / Power Query</li><li>HTML &amp; CSS</li><li>Bash</li></ul>
+          <ul class="rv"><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg><span>SQL</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg><span>T-SQL</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg><span>PL/SQL</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-python"></use></svg><span>Python</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-typescript"></use></svg><span>TypeScript</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-javascript"></use></svg><span>JavaScript</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-chart"></use></svg><span>DAX</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-flow"></use></svg><span>M / Power Query</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-html5"></use></svg><span>HTML &amp; CSS</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-gnubash"></use></svg><span>Bash</span></li></ul>
         </div>
         <div class="col">
           <h4>Data platforms <em>13</em></h4>
           <p>Where the data lives, and how it is governed.</p>
-          <ul class="rv"><li class="core">Microsoft SQL Server</li><li class="core">Databricks</li><li class="core">Unity Catalog</li><li class="core">Azure</li><li class="core">Azure Data Factory</li><li class="core">AWS</li><li>Amazon Athena</li><li class="core">BigQuery</li><li>Snowflake</li><li class="core">PostgreSQL</li><li class="core">Supabase</li><li>MariaDB</li><li>Hadoop</li></ul>
+          <ul class="rv"><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg><span>Microsoft SQL Server</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-databricks"></use></svg><span>Databricks</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-shield"></use></svg><span>Unity Catalog</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-cloud"></use></svg><span>Azure</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-flow"></use></svg><span>Azure Data Factory</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-cloud"></use></svg><span>AWS</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg><span>Amazon Athena</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-googlebigquery"></use></svg><span>BigQuery</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-snowflake"></use></svg><span>Snowflake</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-postgresql"></use></svg><span>PostgreSQL</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-supabase"></use></svg><span>Supabase</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-mariadb"></use></svg><span>MariaDB</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-apachehadoop"></use></svg><span>Hadoop</span></li></ul>
         </div>
         <div class="col">
           <h4>BI &amp; visualization <em>6</em></h4>
           <p>Dashboards people actually open on a Monday.</p>
-          <ul class="rv"><li class="core">Power BI</li><li class="core">Tableau</li><li>Amazon QuickSight</li><li class="core">Excel (advanced)</li><li class="core">Data storytelling</li><li class="core">Executive reporting</li></ul>
+          <ul class="rv"><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-chart"></use></svg><span>Power BI</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-chart"></use></svg><span>Tableau</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#g-chart"></use></svg><span>Amazon QuickSight</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-table"></use></svg><span>Excel (advanced)</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-doc"></use></svg><span>Data storytelling</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-doc"></use></svg><span>Executive reporting</span></li></ul>
         </div>
         <div class="col">
           <h4>Modeling &amp; pipelines <em>10</em></h4>
           <p>Turning rows into something a decision can rest on.</p>
-          <ul class="rv"><li class="core">Data modeling</li><li class="core">Dimensional modeling</li><li class="core">Data governance</li><li class="core">Data quality</li><li class="core">ETL</li><li class="core">pandas</li><li>NumPy</li><li>scikit-learn</li><li class="core">Statistics</li><li class="core">Web scraping</li></ul>
+          <ul class="rv"><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-grid"></use></svg><span>Data modeling</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-grid"></use></svg><span>Dimensional modeling</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-shield"></use></svg><span>Data governance</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-check"></use></svg><span>Data quality</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-flow"></use></svg><span>ETL</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-pandas"></use></svg><span>pandas</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-numpy"></use></svg><span>NumPy</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-scikitlearn"></use></svg><span>scikit-learn</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-chart"></use></svg><span>Statistics</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-code"></use></svg><span>Web scraping</span></li></ul>
         </div>
         <div class="col">
           <h4>AI &amp; automation <em>8</em></h4>
           <p>Building with models — and checking what they actually get right.</p>
-          <ul class="rv"><li class="core">Claude Code</li><li class="core">Databricks Genie</li><li class="core">Prompt engineering</li><li class="core">Text-to-SQL evaluation</li><li>Gemini API</li><li>NLP &amp; sentiment</li><li>Power Automate</li><li>Pipedrive CRM</li></ul>
+          <ul class="rv"><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-claude"></use></svg><span>Claude Code</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-databricks"></use></svg><span>Databricks Genie</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-ai"></use></svg><span>Prompt engineering</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-check"></use></svg><span>Text-to-SQL evaluation</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-googlegemini"></use></svg><span>Gemini API</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#g-ai"></use></svg><span>NLP &amp; sentiment</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#g-flow"></use></svg><span>Power Automate</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#g-people"></use></svg><span>Pipedrive CRM</span></li></ul>
         </div>
         <div class="col">
           <h4>Building products <em>9</em></h4>
           <p>The interface, the API and the deploy around the data.</p>
-          <ul class="rv"><li class="core">React Native</li><li class="core">Expo</li><li class="core">Next.js</li><li class="core">React</li><li class="core">REST APIs</li><li class="core">Git &amp; GitHub</li><li class="core">Vercel</li><li>Prisma</li><li>Django</li></ul>
+          <ul class="rv"><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-react"></use></svg><span>React Native</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-expo"></use></svg><span>Expo</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nextdotjs"></use></svg><span>Next.js</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-react"></use></svg><span>React</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-code"></use></svg><span>REST APIs</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-github"></use></svg><span>Git &amp; GitHub</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vercel"></use></svg><span>Vercel</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-prisma"></use></svg><span>Prisma</span></li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-django"></use></svg><span>Django</span></li></ul>
         </div>
         <div class="col">
           <h4>Ways of working <em>7</em></h4>
           <p>Engineering discipline from the factory floor, applied to analytics.</p>
-          <ul class="rv"><li class="core">Six Sigma Black Belt</li><li class="core">Certified ScrumMaster</li><li class="core">Agile &amp; Scrum</li><li class="core">Kanban</li><li class="core">Project management</li><li class="core">Process optimisation</li><li class="core">Stakeholder management</li></ul>
+          <ul class="rv"><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-badge"></use></svg><span>Six Sigma Black Belt</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-scrumalliance"></use></svg><span>Certified ScrumMaster</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-flow"></use></svg><span>Agile &amp; Scrum</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-grid"></use></svg><span>Kanban</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-people"></use></svg><span>Project management</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-spark"></use></svg><span>Process optimisation</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-people"></use></svg><span>Stakeholder management</span></li></ul>
         </div>
         <div class="col">
           <h4>Languages <em>2</em></h4>
           <p>Working across Brazilian and US teams, every day.</p>
-          <ul class="rv"><li class="core">Portuguese — native</li><li class="core">English — full professional</li></ul>
+          <ul class="rv"><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-globe"></use></svg><span>Portuguese — native</span></li><li class="core"><svg class="ic" aria-hidden="true"><use href="icons.svg#g-globe"></use></svg><span>English — full professional</span></li></ul>
         </div>
       </div>
       <div class="skills-key">
@@ -340,7 +340,7 @@
       </div>
 
       <div class="job now rv">
-        <div class="co">Riverstone Logistics<small>Business Intelligence Analyst</small></div>
+        <div class="co"><span class="colog mono" aria-hidden="true">RL</span><span class="con">Riverstone Logistics</span><small>Business Intelligence Analyst</small></div>
         <div class="what">Logistics data for deliveries to <b>Lowe's and IKEA</b>, each client with
           its own business rules: collecting, reconciling and modelling across systems, then
           dashboards in Power BI and internal web apps on <b>Azure</b> where BI tools run out of
@@ -349,7 +349,7 @@
       </div>
 
       <div class="job rv">
-        <div class="co">Stefanini Group<small>Senior Data Analyst</small></div>
+        <div class="co"><span class="colog mono" aria-hidden="true">SG</span><span class="con">Stefanini Group</span><small>Senior Data Analyst</small></div>
         <div class="what">Analysis across <b>millions of customers</b> turned into dashboards a
           non-technical reader could act on, with ETL on AWS — Athena and QuickSight — and Python
           handling large-scale ingestion and transformation.</div>
@@ -357,7 +357,7 @@
       </div>
 
       <div class="job rv">
-        <div class="co">Rede D'Or São Luiz<small>Data Analyst &amp; Project Management Officer</small></div>
+        <div class="co"><span class="colog mono" aria-hidden="true">RD</span><span class="con">Rede D'Or São Luiz</span><small>Data Analyst &amp; Project Management Officer</small></div>
         <div class="what">Real-time dashboards replacing manual reporting in one of Brazil's largest
           private hospital networks, and business cases taken to <b>board and C-level</b>. Led the
           data side of <b>greenfield and brownfield hospital builds</b>, from feasibility study to
@@ -366,7 +366,7 @@
       </div>
 
       <div class="job rv">
-        <div class="co">Zig — The Global Funtech<small>Data Analyst &amp; Project Management Officer</small></div>
+        <div class="co"><span class="colog mono" aria-hidden="true">Z</span><span class="con">Zig — The Global Funtech</span><small>Data Analyst &amp; Project Management Officer</small></div>
         <div class="what">Implemented Pipedrive CRM from scratch — funnels, rules, automations — and
           ran the full data migration into it. Built a data-backed support bot that
           <b>resolved 70% of cases with no human involved</b>, on top of process mapping and the
@@ -375,7 +375,7 @@
       </div>
 
       <div class="job rv">
-        <div class="co">Ford Motor Company<small>Business &amp; Strategic Planning Engineer</small></div>
+        <div class="co"><svg class="colog" aria-hidden="true"><use href="icons.svg#i-ford"></use></svg><span class="con">Ford Motor Company</span><small>Business &amp; Strategic Planning Engineer</small></div>
         <div class="what">Planned future South America vehicle programmes on data: timing from
           prototype to launch, production acceleration curves per plant, and <b>total cost models</b>
           for each launch — staffing, quality actions, materials, scrap. Where the
@@ -385,7 +385,7 @@
       </div>
 
       <div class="job rv">
-        <div class="co">MSX International<small>Project Analyst · automotive quality</small></div>
+        <div class="co"><span class="colog mono" aria-hidden="true">MSX</span><span class="con">MSX International</span><small>Project Analyst · automotive quality</small></div>
         <div class="what">Quality assurance on new-model pilot assemblies for a major carmaker:
           capturing and tracking production issues to resolution with global teams, and running the
           evaluation-drive fleet — selecting and training drivers, designing city, highway and
@@ -441,6 +441,6 @@
 
 </main>
 
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=5" defer></script>
 </body>
 </html>
