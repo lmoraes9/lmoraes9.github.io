@@ -9,12 +9,14 @@
 <meta property="og:title" content="How late is Charlotte? — Leonardo Moraes">
 <meta property="og:description" content="A million US DOT flight records modelled in DuckDB and dbt, tested on every build and republished by a scheduled job — with no manual step between the government's zip file and the page.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://lmoraes9.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://lmoraes9.github.io/work/clt-flight-delays.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0d'/%3E%3Crect x='4' y='18' width='4' height='10' fill='%23e4322b'/%3E%3Crect x='11' y='12' width='4' height='16' fill='%23f2f0ec'/%3E%3Crect x='18' y='15' width='4' height='13' fill='%23f2f0ec'/%3E%3Crect x='25' y='6' width='4' height='22' fill='%23e4322b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
 
@@ -40,7 +42,7 @@
       <h1>How late is Charlotte?</h1>
       <div class="role">Data engineering &middot; DuckDB &middot; dbt &middot; CI &middot; 2026</div>
       <div class="linkrow"><a class="btn primary" href="https://lmoraes9.github.io/clt-flight-delays/" target="_blank" rel="noopener">Open the dashboard &#8599;</a><a class="btn" href="https://github.com/lmoraes9/clt-flight-delays" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
-      <p class="lede">Charlotte Douglas is one of the busiest airports in the United States and the data on how late it runs is public — published monthly by the US Department of Transportation as a zip file nobody enjoys opening. I built the thing that opens it: <b>1,094,058 flights</b> over 33 months, modelled in <b>DuckDB and dbt</b>, checked by <b>41 tests on every build</b>, and republished every morning by a job that commits only when the figures actually changed.</p>
+      <p class="lede">Charlotte Douglas is one of the busiest airports in the United States and the data on how late it runs is public — published monthly by the US Department of Transportation as a zip file nobody enjoys opening. I built the thing that opens it: <b>1,094,058 flights</b> over 33 months, modelled in <b>DuckDB and dbt</b>, checked by <b>33 data tests on every build</b>, and kept current by a daily job that commits only when the figures actually changed.</p>
     </div>
   </header>
 
@@ -59,7 +61,7 @@
           </div>
       <div class="facts rv">
         <div class="f"><span class="n">1.09M</span><span class="k">flights modelled</span></div>
-        <div class="f"><span class="n">41/41</span><span class="k">tests per build</span></div>
+        <div class="f"><span class="n">33</span><span class="k">data tests per build</span></div>
         <div class="f"><span class="n">145</span><span class="k">routes mapped</span></div>
         <div class="f"><span class="n">0</span><span class="k">manual steps</span></div>
       </div>
@@ -83,17 +85,17 @@
             regenerates the lineage docs, rewrites the JSON the page reads, and commits.</p>
           <p>Three years of flight data lives in the repository as <b>11&nbsp;MB of Parquet</b>, so
             the whole warehouse rebuilds from a clone. The dashboard loads no charting library:
-            every chart is SVG drawn from the data, and the globe is a canvas with a projection
-            written in nine lines of trigonometry.</p>
+            every chart is SVG drawn from the data, and the globe is a canvas with the
+            projection written by hand.</p>
         </div>
         <div class="blk wide">
           <h3>What the data says</h3>
           <ul>
-            <li><b>The hour you fly matters more than the airline.</b> A 06:00 departure and a
-              21:00 departure are not the same product on the same route — delay compounds through
-              the day as aircraft fall behind.</li>
-            <li><b>Late-arriving aircraft is the largest single cause</b>, which is the same point
-              stated from the airline's side: most delay is inherited, not created.</li>
+            <li><b>The hour you fly matters more than the airline.</b> From 06:00 to 20:00 the
+              on-time rate of departures falls from 92% to 64%, a 28-point gap. Between the best and
+              worst carrier it is 20 points.</li>
+            <li><b>Late-arriving aircraft is the largest single cause</b>, at 47% of all attributed
+              delay minutes. The plane was already late when it got here.</li>
             <li><b>One carrier is 60% of the airport.</b> American flies 657,140 of the flights in
               the window, so Charlotte's on-time rate is largely one airline's on-time rate.</li>
           </ul>
@@ -110,7 +112,7 @@
         </div>
         <div class="blk wide">
           <h3>What running it in CI taught me</h3>
-          <p>The pipeline passed on my machine and then found three bugs the moment
+          <p>The pipeline passed on my machine and then found bugs the moment
             it ran somewhere else.</p>
           <ul>
             <li><b>A number moved while the data stood still.</b> One route reported 738 miles
@@ -119,6 +121,9 @@
             <li><b>A table reordered itself between runs.</b> Two carriers tie at 76.9% on time and
               the sort had no tiebreaker, so parallel aggregation returned them in whichever order
               it liked.</li>
+            <li><b>An average flipped between 15.2 and 15.3.</b> Trenton sits exactly on 15.25, and a
+              parallel float sum varies in its last bits, so the daily job twice committed a change
+              that had not happened.</li>
             <li><b>My own YAML was invalid and my check said it was fine.</b>
               <code>yaml.safe_load</code> accepts a duplicate key silently; GitHub's parser does
               not.</li>
@@ -159,12 +164,12 @@
     <div class="shell">
       <footer class="foot">
         <span>&copy; <span id="yr">2026</span> Leonardo Moraes &middot; Charlotte, NC &amp; Santo Andr&eacute;, BR</span>
-        <span>Built by hand with Claude Code &middot; <a href="https://github.com/lmoraes9/lmoraes9.github.io" target="_blank" rel="noopener">source</a></span>
+        <span>Designed and built with Claude Code &middot; <a href="https://github.com/lmoraes9/lmoraes9.github.io" target="_blank" rel="noopener">source</a></span>
       </footer>
     </div>
   </section>
 
 </main>
-<script src="../site.js" defer></script>
+<script src="../site.js?v=6" defer></script>
 </body>
 </html>

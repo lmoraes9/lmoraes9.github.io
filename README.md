@@ -6,12 +6,16 @@ Static pages, no build step and no dependencies: hand-written HTML, one shared s
 shared vanilla-JavaScript file, plus project screenshots in `img/`. Fonts come from Google Fonts; everything
 else is in the repository.
 
-- **Direction:** Swiss grid and heavy display type on a dark ground, with live data motifs
-  (animated counters, a canvas bar-grid behind the hero) borrowed from an analyst's screen.
+- **Direction:** Swiss grid and heavy display type on a dark ground, with real data
+  as the decoration. The hero globe and the hourly chart are not pictures: they load `globe.js` and the
+  JSON that [clt-flight-delays](https://github.com/lmoraes9/clt-flight-delays) publishes on the same
+  origin, so they move when that pipeline does. If it is unreachable the globe is removed and the chart
+  falls back to a screenshot.
 - **Structure:** `index.html` is work → skills and tools → career → education → contact.
   Each project also has its own page under `work/`, linked from the card: the problem, what I
   built, the numbers and the stack. The measured Genie experiment lives on `work/olist-genie.html`,
   where it belongs, rather than floating loose on the home page.
+- **Role filter:** the work grid can be narrowed to data and BI or to AI-assisted development.
 - **Shared assets:** `style.css` and `site.js` are loaded by every page, so the detail pages
   inherit the grid, the reveals and the carousel for free. Both are linked with a `?v=` query, which
   is the whole cache-busting strategy.
@@ -21,7 +25,7 @@ else is in the repository.
   arrows, dots and the counter, so every image is still reachable with JavaScript off.
 - **Motion:** scroll reveals, counters and chart fills are armed only when the browser can
   animate them, so the page is complete without JavaScript and respects `prefers-reduced-motion`.
-  The hero canvas runs at 24fps and pauses when it is off-screen or the tab is hidden.
+  The hero globe runs at 30fps and pauses when it is off-screen or the tab is hidden.
 - **Marks:** `icons.svg` is a single sprite of `<symbol>` elements, referenced with
   `<use href="icons.svg#id">` and filled with `currentColor`, so an icon inherits whatever
   state its row is in and there is one hover rule rather than two. Brand marks come from

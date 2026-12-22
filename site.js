@@ -89,7 +89,7 @@
       var to = parseInt(el.dataset.count, 10);
       var from = parseInt(el.dataset.from || "0", 10);
       if (reduce) { el.textContent = to.toLocaleString("en-US"); return; }
-      var t0 = performance.now(), dur = 1400;
+      var t0 = performance.now(), dur = 650;
       requestAnimationFrame(function step(now) {
         var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(from + (to - from) * e).toLocaleString("en-US");
@@ -119,46 +119,53 @@
     bo.observe(barsEl);
   } else if (barsEl) { fillBars(); }
 
-  /* hero background: a quiet bar-grid, the way a query result looks before
-     anyone formats it */
-  var cv = document.getElementById("grid-bg");
-  if (cv && cv.getContext) {
-    var ctx = cv.getContext("2d"), W = 0, H = 0, tick = 0, seeds = [];
-    function size() {
-      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
-      cv.width = Math.max(1, W * d); cv.height = Math.max(1, H * d);
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      var n = Math.max(18, Math.round(W / 26));
-      seeds = []; for (var i = 0; i < n; i++) seeds.push(Math.random());
-    }
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(242,240,236,.045)"; ctx.lineWidth = 1;
-      for (var x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
-      for (var y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
-      var bw = W / seeds.length;
-      for (var i = 0; i < seeds.length; i++) {
-        var v = seeds[i] * .5 + .14 * Math.sin(tick / 55 + i / 3.1) + .16;
-        var h = Math.max(3, v * H * .5);
-        ctx.fillStyle = (i % 9 === 4) ? "rgba(228,50,43,.16)" : "rgba(242,240,236,.05)";
-        ctx.fillRect(i * bw + 2, H - h, Math.max(2, bw - 4), h);
+  /* role filter over the project grid */
+  var lens = document.querySelector(".lens");
+  if (lens) lens.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    lens.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    document.querySelectorAll(".project[data-kind]").forEach(function (p) {
+      p.hidden = b.dataset.lens !== "all" && p.dataset.kind.split(" ").indexOf(b.dataset.lens) < 0;
+      p.querySelectorAll(".rv").forEach(function (x) { x.classList.add("in"); });
+    });
+  });
+
+  /* The featured card draws its chart from the JSON the flight pipeline publishes. If that
+     cannot be read, the screenshot already in the markup stays where it is. */
+  var hours = document.getElementById("hours");
+  if (hours && window.fetch) fetch("/clt-flight-delays/data/hour_of_day.json")
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (all) {
+      /* hours with a handful of flights have no rate worth drawing */
+      var d = all.filter(function (r) { return r.direction === "departure" && r.flights >= 2000; });
+      if (d.length < 8) return;
+      var late = function (r) { return 100 - r.on_time_rate_pct; };
+      var name = function (h) { return (h % 12 || 12) + (h < 12 ? " AM" : " PM"); };
+      var max = Math.max.apply(null, d.map(late));
+      hours.classList.add("on");
+      hours.innerHTML = '<div class="hc-t">Departures that land 15+ minutes late, by scheduled hour</div>' +
+        '<div class="hc-s">Charlotte, since January 2024. Pick an hour.</div>' +
+        '<div class="hc-read" aria-live="polite"><b></b><span></span></div>' +
+        '<div class="hc-bars">' + d.map(function (r, i) {
+          return '<button type="button" data-i="' + i + '" aria-label="' + name(r.hour) + ": " + late(r).toFixed(0) +
+            '% late"><i style="height:' + (reduce ? late(r) / max * 100 : 0) + '%"></i></button>';
+        }).join("") + '</div><div class="hc-x" aria-hidden="true">' + d.map(function (r) {
+          return "<span>" + (r.hour % 3 ? "" : name(r.hour)) + "</span>";
+        }).join("") + "</div>";
+      var bars = hours.querySelectorAll(".hc-bars button"), out = hours.querySelector(".hc-read");
+      function pick(i) {
+        bars.forEach(function (b, k) { b.classList.toggle("on", k === i); });
+        out.children[0].textContent = late(d[i]).toFixed(0) + "%";
+        out.children[1].innerHTML = "late at " + name(d[i].hour) + "<br>" + d[i].flights.toLocaleString("en-US") + " flights";
       }
-      tick++;
-    }
-    size(); draw();
-    addEventListener("resize", function () { size(); draw(); });
-    if (!reduce) {
-      /* 24fps is plenty for a background texture, and pausing it off-screen or in a
-         hidden tab keeps the page from burning a core for decoration */
-      var visible = true, last = 0, frame = 1000 / 24;
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
-      }
-      (function loop(now) {
-        if (visible && !document.hidden && now - last >= frame) { last = now; draw(); }
-        requestAnimationFrame(loop);
-      })(0);
-    }
-  }
+      ["pointerover", "focusin", "click"].forEach(function (ev) {
+        hours.addEventListener(ev, function (e) { var b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
+      });
+      pick(Math.max(0, d.findIndex(function (r) { return r.hour === 20; })));
+      function grow() { bars.forEach(function (b, i) { b.firstChild.style.height = late(d[i]) / max * 100 + "%"; }); }
+      if (!reduce && "IntersectionObserver" in window) {
+        var ho = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { grow(); ho.disconnect(); } }, { threshold: .3 });
+        ho.observe(hours);
+      } else grow();
+    }).catch(function () {});
 })();
