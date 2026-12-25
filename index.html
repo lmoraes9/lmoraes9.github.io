@@ -10,15 +10,15 @@
 <meta property="og:description" content="SQL, Python, Databricks and Power BI — plus the web and mobile products built on top of them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lmoraes9.github.io/">
-<meta property="og:image" content="https://lmoraes9.github.io/img/og.png">
+<meta property="og:image" content="https://lmoraes9.github.io/img/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0d'/%3E%3Crect x='4' y='18' width='4' height='10' fill='%23e4322b'/%3E%3Crect x='11' y='12' width='4' height='16' fill='%23f2f0ec'/%3E%3Crect x='18' y='15' width='4' height='13' fill='%23f2f0ec'/%3E%3Crect x='25' y='6' width='4' height='22' fill='%23e4322b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d3f3e'/%3E%3Crect x='4' y='18' width='4' height='10' fill='%237fe0d2'/%3E%3Crect x='11' y='12' width='4' height='16' fill='%23f1f8f7'/%3E%3Crect x='18' y='15' width='4' height='13' fill='%23f1f8f7'/%3E%3Crect x='25' y='6' width='4' height='22' fill='%237fe0d2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
     <!-- The real thing, not a picture of it: the same globe and the same JSON the flight
          dashboard publishes, so the hero moves when the pipeline does. -->
     <div class="heroglobe" data-globe>
-      <canvas id="globe" data-base="/clt-flight-delays/" data-zoom="1.45" data-wheel="ctrl" tabindex="0" role="img"
+      <canvas id="globe" data-base="/clt-flight-delays/" data-zoom="1.45" data-wheel="ctrl" data-colors='{"ocean":"#165554","grat":"#2a6361","coast":"#5c9491","dot":"#5c9491","dim":"#a6c6c3","ink":"#f1f8f7","accent":"#ff7b6b","good":"#4bd59a","warn":"#e0b64a"}' tabindex="0" role="img"
         aria-label="Globe of every route flown from Charlotte, each arc coloured by its on-time rate. Drag to rotate, plus and minus to zoom, click a plane for that route's figures."></canvas>
       <div class="gctl">
         <button id="gzin" type="button" aria-label="Zoom in">+</button>
@@ -294,7 +294,7 @@
       <div class="sechead">
         <span class="num">02</span>
         <h2>Skills &amp; tools</h2>
-        <span class="lede">The full toolbox, grouped by what it is for. Bright ones are the tools I reach for first.</span>
+        <span class="lede">The full toolbox, grouped by what it is for. Filled ones are the tools I reach for first.</span>
       </div>
       <div class="skills">
         <div class="col">
@@ -466,6 +466,6 @@
 </main>
 
 <script src="site.js?v=7" defer></script>
-<script src="/clt-flight-delays/globe.js?v=3" defer></script>
+<script src="/clt-flight-delays/globe.js?v=4" defer></script>
 </body>
 </html>
