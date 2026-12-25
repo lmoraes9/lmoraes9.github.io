@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -116,14 +116,14 @@
       </div>
 
       <div class="lens" role="group" aria-label="Filter projects by role">
-        <button type="button" data-lens="all" aria-pressed="true"><b>Everything</b><span>6 projects</span></button>
-        <button type="button" data-lens="data" aria-pressed="false"><b>Data &amp; BI</b><span>Pipelines, governance, dashboards</span></button>
-        <button type="button" data-lens="build" aria-pressed="false"><b>AI-assisted development</b><span>Apps and sites, shipped</span></button>
+        <button type="button" data-show="clt genie rpgym powerbi japan vero" aria-pressed="true"><b>Everything</b><span>6 projects</span></button>
+        <button type="button" data-show="genie vero powerbi clt" aria-pressed="false"><b>Data &amp; BI</b><span>4 projects: governance, dashboards, pipelines</span></button>
+        <button type="button" data-show="rpgym japan" aria-pressed="false"><b>AI-assisted development</b><span>2 projects: a mobile game and a travel app</span></button>
       </div>
 
       <div class="works">
 
-        <div class="project feat" data-kind="data">
+        <div class="project feat" data-id="clt">
           <div class="shot live rv" id="hours">
             <img src="img/flights.webp" alt="CLT Flight Delays dashboard: a globe of all 145 routes flown from Charlotte" loading="lazy" width="1600" height="900">
           </div>
@@ -146,7 +146,7 @@
           </div>
         </div>
 
-        <div class="project" data-kind="data">
+        <div class="project" data-id="genie">
           <div class="shot car rv" data-car>
             <div class="track">
               <img src="img/genie.webp" alt="Databricks Genie answering a business question over the governed gold layer" loading="lazy" width="1600" height="900">
@@ -170,7 +170,7 @@
           </div>
         </div>
 
-        <div class="project" data-kind="build">
+        <div class="project" data-id="rpgym">
           <div class="shot car rv" data-car>
             <div class="track">
               <img src="img/rpgym.webp" alt="RPGym: training home, card battle and character sheet" loading="lazy" width="1600" height="900">
@@ -200,7 +200,7 @@
           </div>
         </div>
 
-        <div class="project" data-kind="data">
+        <div class="project" data-id="powerbi">
           <div class="shot car rv" data-car>
             <div class="track">
               <img src="img/powerbi.webp" alt="Power BI marketing dashboard with KPI cards, campaign ROI and an AI-written insight table" loading="lazy" width="1600" height="900">
@@ -227,7 +227,7 @@
           </div>
         </div>
 
-        <div class="project" data-kind="build">
+        <div class="project" data-id="japan">
           <div class="shot car rv" data-car>
             <div class="track">
               <img src="img/japan.webp" alt="Japan travel PWA: the day-aware home screen and a day of the itinerary" loading="lazy" width="1600" height="900">
@@ -253,15 +253,31 @@
           </div>
         </div>
 
-        <div class="project text" data-kind="data build">
+        <div class="project feat" data-id="vero">
+          <div class="shot car rv" data-car>
+            <div class="track">
+              <img src="img/vero.webp" alt="Vero dashboard with sample data: filters, an ask-the-data box, five KPI cards and the daily chart" loading="lazy" width="1600" height="900">
+              <img src="img/vero-2.webp" alt="Vero dashboard with sample data: a question in plain language answered with a table of stores" loading="lazy" width="1600" height="900">
+              <img src="img/vero-3.webp" alt="Vero dashboard with sample data: daily customer actions and the engagement funnel" loading="lazy" width="1600" height="900">
+              <img src="img/vero-4.webp" alt="Vero dashboard with sample data: heat map of Brazil by state, reviews and top stores" loading="lazy" width="1600" height="900">
+              <img src="img/vero-5.webp" alt="Vero dashboard with sample data: month-over-month comparison for every store" loading="lazy" width="1600" height="900">
+            </div>
+            <button class="cbtn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+            <button class="cbtn next" type="button" aria-label="Next screenshot">&#8250;</button>
+            <div class="dots"></div>
+          </div>
           <div class="pbody rv">
-            <div class="top"><span class="idx">06</span><span class="meta">2026 &middot; Client work, private</span></div>
-            <h3><a class="plink" href="work/vero.html">Vero &mdash; Metrics &amp; BI <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
-            <div class="role">Internal BI platform &middot; freelance</div>
-            <p class="desc">One access-controlled dashboard consolidating indicators from several
-              systems for a retail team, replacing a spreadsheet routine. Built <b>data model first,
-              interface second</b>, so every number has one definition.</p>
-            <div class="tags"><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-googlebigquery"></use></svg>BigQuery</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-prisma"></use></svg>Prisma</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nextdotjs"></use></svg>Next.js</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-mariadb"></use></svg>MariaDB</span></div>
+            <div class="top"><span class="idx">06</span><span class="meta">2026 &middot; Client work &middot; sample data</span></div>
+            <h3><a class="plink" href="work/vero.html">Vero: how customers find its stores <span class="arrow" aria-hidden="true">&#8594;</span></a></h3>
+            <div class="role">BI platform with an AI assistant &middot; Next.js &amp; BigQuery</div>
+            <p class="desc"><b>Vero is one of Brazil's largest fiber internet providers</b>, with about 1.3
+              million broadband customers in seven states.</p>
+            <p class="desc">This dashboard shows how people find its stores on Google and what they do next:
+              visit the site, call or ask for directions. The team can filter by state or store, compare
+              months, or simply ask a question in plain language.</p>
+            <p class="desc">The screens are the real product. The numbers, cities and reviews in them are made up, to
+              protect the client.</p>
+            <div class="tags"><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nextdotjs"></use></svg>Next.js</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-typescript"></use></svg>TypeScript</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-googlebigquery"></use></svg>BigQuery</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-db"></use></svg>SQL</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#g-ai"></use></svg>DeepSeek API</span><span><svg class="ic" aria-hidden="true"><use href="icons.svg#i-prisma"></use></svg>Prisma</span></div>
             <div class="plinks">
               <a href="work/vero.html">Case study</a>
             </div>
@@ -449,7 +465,7 @@
 
 </main>
 
-<script src="site.js?v=6" defer></script>
+<script src="site.js?v=7" defer></script>
 <script src="/clt-flight-delays/globe.js?v=3" defer></script>
 </body>
 </html>

@@ -119,16 +119,31 @@
     bo.observe(barsEl);
   } else if (barsEl) { fillBars(); }
 
-  /* role filter over the project grid */
-  var lens = document.querySelector(".lens");
-  if (lens) lens.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    lens.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    document.querySelectorAll(".project[data-kind]").forEach(function (p) {
-      p.hidden = b.dataset.lens !== "all" && p.dataset.kind.split(" ").indexOf(b.dataset.lens) < 0;
-      p.querySelectorAll(".rv").forEach(function (x) { x.classList.add("in"); });
+  /* role filter: each button has its own list, in its own order, so every view
+     opens on a different project. Wide cards only appear in the full list. */
+  var lens = document.querySelector(".lens"), works = document.querySelector(".works");
+  if (lens && works) {
+    var cards = {}, wide = {};
+    works.querySelectorAll(".project").forEach(function (p) {
+      cards[p.dataset.id] = p; wide[p.dataset.id] = p.classList.contains("feat");
     });
-  });
+    lens.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || b.getAttribute("aria-pressed") === "true") return;
+      var show = b.dataset.show.split(" "), all = show.length === Object.keys(cards).length;
+      lens.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      Object.keys(cards).forEach(function (id) { cards[id].hidden = show.indexOf(id) < 0; });
+      show.forEach(function (id, i) {
+        var p = cards[id];
+        works.appendChild(p);
+        p.classList.toggle("feat", all && wide[id]);
+        p.querySelector(".idx").textContent = "0" + (i + 1);
+        p.querySelectorAll(".rv").forEach(function (x) { x.classList.add("in"); });
+        if (!reduce && p.animate) p.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+          { duration: 380, delay: i * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+      });
+      dispatchEvent(new Event("resize"));
+    });
+  }
 
   /* The featured card draws its chart from the JSON the flight pipeline publishes. If that
      cannot be read, the screenshot already in the markup stays where it is. */
