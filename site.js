@@ -58,6 +58,10 @@
     dots.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (b) go(+b.dataset.i);
     });
+    /* on the home page a screenshot opens its project, like the title does */
+    var link = car.parentNode.querySelector(".plink");
+    if (link) track.addEventListener("click", function () { link.click(); });
+    else track.style.cursor = "auto";
     var t; track.addEventListener("scroll", function () {
       clearTimeout(t); t = setTimeout(sync, 70);
     }, { passive: true });

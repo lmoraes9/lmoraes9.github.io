@@ -290,20 +290,29 @@ section.band { border-bottom: 1px solid var(--line); }
 .cbtn.prev { left: 10px; } .cbtn.next { right: 10px; }
 .car .count {
   position: absolute; top: 10px; right: 10px; z-index: 2;
-  font: 400 10.5px/1 var(--mono); letter-spacing: .12em; color: var(--dim);
-  background: color-mix(in srgb,var(--bg) 66%,transparent); border: 1px solid var(--line); padding: 5px 7px;
+  font: 400 10.5px/1 var(--mono); letter-spacing: .12em; color: var(--ink);
+  background: color-mix(in srgb,var(--bg) 92%,transparent); border: 1px solid var(--line); padding: 5px 7px;
 }
 .dots { position: absolute; left: 0; right: 0; bottom: 11px; z-index: 2; display: flex; justify-content: center; gap: 6px; }
 .dots button {
   width: 20px; height: 3px; padding: 0; border: 0; cursor: pointer;
-  background: color-mix(in srgb,var(--ink) 30%,transparent); transition: background .25s ease;
+  background: #8d9a99; transition: background .25s ease;
 }
-.dots button.on { background: var(--accent); }
+.dots button.on { background: #1fb5a8; }
 .dots button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 @media (hover: none) { .cbtn { display: none; } }
 
 /* the title carries the outbound link, so the card itself is not one big anchor */
-.plink { color: inherit; text-decoration: none; }
+.plink {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color .2s;
+}
+.project:hover .plink { color: var(--accent); }
+/* the title's link covers the whole text block; the other links sit above it */
+.pbody { position: relative; }
+.plink::after { content: ""; position: absolute; inset: 0; }
+.plinks { position: relative; z-index: 1; width: fit-content; }
+.car .track { cursor: pointer; }
 .plink:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .pbody { padding: 22px clamp(18px, 2vw, 26px) 26px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
 .project.feat .pbody { justify-content: center; padding-block: clamp(24px, 3vw, 40px); }
@@ -328,8 +337,8 @@ section.band { border-bottom: 1px solid var(--line); }
 .project .tags .ic, .caseblocks .tags .ic { width: 13px; height: 13px; opacity: .68; }
 .project:hover .tags .ic, .caseblocks .tags span:hover .ic { opacity: 1; }
 
-.project .arrow { color: var(--accent); opacity: 0; transition: opacity .3s, transform .3s; transform: translateX(-6px); display: inline-block; }
-.project:hover .arrow, .project:focus-visible .arrow { opacity: 1; transform: translateX(0); }
+.project .arrow { color: var(--accent); display: inline-block; transition: transform .25s; }
+.project:hover .arrow { transform: translateX(5px); }
 @media (max-width: 900px) {
   .works { grid-template-columns: 1fr; }
   .project.feat { grid-template-columns: 1fr; }
@@ -532,8 +541,13 @@ footer.foot a:hover { border-bottom-color: var(--accent); color: var(--ink); }
   color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 5px;
   transition: color .25s, border-color .25s;
 }
-.plinks a:first-child { color: var(--ink); border-bottom-color: var(--accent); }
+.plinks { align-items: center; }
 .plinks a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.plinks a:first-child {
+  font: 600 13px/1 var(--display); letter-spacing: .04em; color: var(--on); background: var(--accent);
+  border: 1px solid var(--accent); padding: 13px 16px;
+}
+.plinks a:first-child:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .sechead .lede b { color: var(--ink); font-weight: 600; }
 .caseblocks code { font: 400 .92em/1.4 var(--mono); color: var(--ink); background: var(--raise); border: 1px solid var(--line); padding: 1px 5px; }
 
